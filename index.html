@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jaguh scribe kabinet</title>
+<meta name="claude:search" content="Game latihan dalam Bahasa Melayu untuk belajar scribe semasa memasang kabinet: dinding, siling, lantai, countertop dan penjuru yang tak rata. Pemain menegakkan bahan, set kompas, mengguris, memotong dan merapatkan bahan dalam 15 tahap, kemudian menduduki peperiksaan. Rupa kuning pita ukur dengan simulasi dapur. Cabinet scribing training simulator and quiz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#2a211d);--ink:light-dark(#201a17,#f7efe8);--soft:light-dark(#5d524b,#cdbfb4);--line:light-dark(#d8d0ca,#54453d);--zone:light-dark(#fff3c4,#3a2e27);--tape:#ffc919;--tink:#201a17;--red:light-dark(#c62f1d,#ff8a72);--ok:light-dark(#1f5f94,#8cc6f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:30px}h3{font-size:23px}
+p{margin:0 0 12px;max-width:66ch}
+.band{padding-inline:max(16px,calc((100vw - 1240px)/2 + 24px))}
+button{font:600 17px/1.2 Barlow,system-ui,sans-serif;min-height:46px;padding:10px 18px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.go{background:var(--tape);color:var(--tink);border-color:var(--tape)}
+.tape button{border-color:var(--tink);color:var(--tink)}.tape button.go{background:var(--tink);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.tape{background:var(--tape);color:var(--tink)}
+.ticks{height:20px;background:repeating-linear-gradient(90deg,#201a17 0 2px,transparent 2px 80px) 0 0/100% 20px,repeating-linear-gradient(90deg,#201a17 0 1px,transparent 1px 40px) 0 100%/100% 13px no-repeat,repeating-linear-gradient(90deg,#201a17 0 1px,transparent 1px 8px) 0 100%/100% 7px no-repeat;background-color:var(--tape)}
+#hero{padding-block:24px 18px;display:grid;gap:14px}
+#hero .txt{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+#hero p{margin:8px 0 0;font-weight:500;font-size:17px}
+#hero .btns{display:flex;flex-wrap:wrap;gap:10px}
+#room{display:block;width:100%;height:auto;border-radius:10px;background:#8d5a45}
+.pin{cursor:pointer}.pin text{font:700 21px "Barlow Condensed",sans-serif;text-anchor:middle}
+@media(max-width:640px){.pin{display:none}}
+#map{padding-block:28px 48px}
+#map section{margin-bottom:28px}
+#map section>h2{margin-bottom:4px}
+#map section>p{color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.card{display:grid;grid-template-columns:52px 1fr;gap:2px 12px;text-align:left;border:0;background:var(--zone);padding:14px;align-items:start;min-height:112px}
+.card .num{font-size:46px;grid-row:span 3}
+.card b{font-size:18px;line-height:1.2}
+.card span{font-weight:400;font-size:15px;color:var(--soft);line-height:1.35}
+.card:disabled{opacity:1;background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.card:disabled .num,.card:disabled b{color:var(--soft)}
+.stars{display:inline-flex;gap:3px}.stars svg{width:22px;height:22px}.stars.big svg{width:44px;height:44px}
+#bar{padding-block:10px;display:flex;gap:14px;align-items:center}
+#bar h1{font-size:clamp(22px,3.6vw,30px);flex:1}
+#bar button{flex:none}
+#prog{display:flex;gap:6px;padding-block:12px;overflow-x:auto}
+#prog span{flex:1 0 auto;font-size:14px;font-weight:600;border-top:6px solid var(--line);padding-top:4px;color:var(--soft);white-space:nowrap}
+#prog .done{border-color:var(--ok)}#prog .now{border-color:var(--tape);color:var(--ink)}
+#play{display:grid;gap:18px;padding-bottom:48px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){#play.two{grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);align-items:start}}
+.stage canvas{display:block;width:100%;border-radius:10px;background:#f2e6da}
+.note{font-size:14px;color:var(--soft);margin:6px 0 0}
+#panel h2{margin-bottom:8px}
+#panel ul{padding-left:20px;margin:0 0 14px}#panel li{margin-bottom:7px;max-width:64ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.chips button{min-height:44px;padding:6px 12px;font-size:15px;border-width:1px;border-color:var(--line)}
+.chips .on,.seg .on{background:var(--tape);color:var(--tink);border-color:var(--tape)}
+.cap{background:var(--tape);color:var(--tink);padding:10px 14px;border-radius:8px;font-weight:600;margin-top:10px;min-height:68px}
+label,.lab{display:block;font-weight:600;margin:14px 0 4px}
+input[type=range]{width:100%;height:44px;accent-color:#d99f00;margin:0}
+input[type=number]{font:600 20px Barlow,sans-serif;width:130px;height:48px;padding:4px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+.read{display:flex;flex-wrap:wrap;gap:6px 26px;margin:10px 0}.read div{font-size:15px;color:var(--soft)}.read b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.seg{display:grid;gap:8px}.seg button{text-align:left;font-size:16px;font-weight:500;border-width:1px}
+.opts{display:grid;gap:10px;margin:16px 0}.opts button{text-align:left;font-weight:500;border-width:2px;border-color:var(--line)}
+.opts .yes{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok);opacity:1}.opts .no{border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red);opacity:1}
+.fb{background:var(--zone);padding:14px 16px;border-radius:8px;margin:14px 0}.fb p:last-child{margin:0}
+.good{color:var(--ok);font-weight:700}.bad{color:var(--red);font-weight:700}
+.quiz{max-width:760px}.quiz h2{font-size:clamp(25px,4vw,32px);line-height:1.15}
+.legs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.legs input{width:100%}
+details{margin:12px 0}summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}
+.pyt{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.pyt label{margin:0}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="home">
+ <header class="tape band" id="hero">
+  <div class="txt"><div><h1>Jaguh scribe kabinet</h1><p>Kabinet lurus, rumah tak pernah lurus. Belajar rapatkan dua-duanya, dari filler tepi sampai almari penuh.</p></div>
+  <div class="btns"><button class="go" id="start">Mula</button></div></div>
+  <svg id="room" viewBox="0 0 1000 480" role="img" aria-label="Dapur dengan dinding, siling dan lantai bengkok. Bahagian merah ialah tempat yang perlu di-scribe."></svg>
+ </header><div class="ticks"></div>
+ <main id="map" class="band"></main>
+</div>
+<div id="game" hidden>
+ <div class="tape"><div id="bar" class="band"><button id="back">Peta</button><h1 id="ttl"></h1></div></div><div class="ticks"></div>
+ <div id="prog" class="band"></div>
+ <main id="play" class="band"><div class="stage" id="stage"><canvas id="cv" tabindex="0"></canvas><p class="note" id="note"></p></div><div id="panel" aria-live="polite"></div></main>
+</div>
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body></html>
