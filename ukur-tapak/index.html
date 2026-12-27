@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peta ukur tapak</title>
+<meta name="claude:search" content="Alat Bahasa Melayu untuk tukang kabinet dan pereka: muat naik gambar tapak, AI tandakan garis ukuran bernombor, kemudian isi kotak kosong di telefon atau simpan sebagai PDF. Ada senarai ukuran wajib ikut jenis kerja, pelan dan lukisan panduan. Rupa pelan biru dengan tag kuning. Site measurement checklist, photo dimension map, cabinet survey form.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10182c);--ink:light-dark(#131a2b,#eef2ff);--soft:light-dark(#525c73,#aeb9d6);--line:light-dark(#cfd6e6,#34416a);--zone:light-dark(#e9eefb,#1b2644);--blue:#1b46c2;--link:light-dark(#1b46c2,#9db6ff);--tag:#ffd52e;--red:light-dark(#c9200f,#ff8d7e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:28px}
+p{margin:0 0 12px;max-width:66ch}
+.band{padding-inline:max(16px,calc((100vw - 1240px)/2 + 24px))}
+button{font:600 16px/1.2 Barlow,system-ui,sans-serif;min-height:46px;padding:10px 16px;border-radius:8px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button.go{background:var(--tag);color:#131a2b;border-color:var(--tag)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.bare{border-color:transparent;color:var(--link)}button.bad{color:var(--red)}
+:focus-visible{outline:3px solid #ff5a3c;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+[hidden]{display:none!important}
+#hero{background:var(--blue);color:#fff;padding-block:24px 28px;display:grid;gap:18px}
+#hero .txt{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:end}
+#hero p{margin:8px 0 0;font-size:17px;font-weight:500}
+#hero svg{display:block;width:100%;height:auto;border-radius:10px;background:#1b46c2;border:2px solid #ffffff66}
+#list{padding-block:28px 56px}
+.projs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;margin-top:14px}
+.proj{text-align:left;background:var(--zone);border:0;display:grid;gap:4px;padding:16px}
+.proj b{font-size:19px}.proj span{font-weight:400;color:var(--soft);font-size:15px}
+.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:var(--link)}
+.empty{background:var(--zone);border-radius:10px;padding:22px;margin-top:14px}.empty p:last-child{margin:0}
+#top{background:var(--blue);color:#fff;padding-block:10px;display:flex;gap:12px;align-items:center}
+#top h1{font-size:clamp(22px,3.6vw,30px);flex:1;overflow-wrap:anywhere}
+#info{padding-block:14px 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+label{font-weight:600;font-size:15px;display:block}
+input[type=text],textarea,select{display:block;width:100%;font:500 16px Barlow,system-ui,sans-serif;min-height:46px;padding:8px 10px;border:1.5px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:4px}
+textarea{min-height:76px;resize:vertical}
+#gen{background:var(--zone);border-radius:10px;padding:14px 16px;margin-block:14px}#gen p{margin:0}
+#gen .row{justify-content:space-between}
+#tabs{display:flex;gap:8px;overflow-x:auto;padding-block:12px}
+#tabs button{flex:none;min-height:44px;border-width:1.5px;border-color:var(--line);font-size:15px;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+#work{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);padding-bottom:20px}
+@media(min-width:940px){#work.two{grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);align-items:start}}
+#box{overflow:auto;border-radius:10px;border:1.5px solid var(--line);background:#fff;max-height:82vh}
+#box svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+#box.add svg{touch-action:none;cursor:crosshair}
+.tools{margin-block:10px;gap:8px}.tools button{min-height:44px;padding:8px 13px;font-size:15px;border-width:1.5px}
+.tools .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.mk{cursor:pointer}.hd{cursor:grab;touch-action:none}
+#notes{margin:8px 0 0;padding-left:20px}
+.item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:11px 6px;align-items:start}
+.item i{font:700 18px/30px "Barlow Condensed",sans-serif;min-width:30px;height:30px;padding:0 5px;border-radius:15px;text-align:center;background:var(--tag);color:#131a2b;justify-self:start}
+.item.ok i{background:var(--blue);color:#fff}.item.sel{background:var(--zone)}
+.item small{grid-column:2/4;font-weight:400;font-size:14px;color:var(--soft);line-height:1.35}
+.item em{font-style:normal;color:var(--link);text-align:right}.item em.no{color:var(--soft);font-weight:400}
+#dock{position:sticky;bottom:0;background:var(--blue);color:#fff;z-index:5;padding-block:10px max(10px,env(safe-area-inset-bottom))}
+#dock .hdr{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+#dock .hdr b{font-size:17px;line-height:1.25}
+#dock .vals{display:flex;gap:8px;align-items:end}#dock .vals label{flex:1 1 0;font-size:14px}
+#dock input,#dock select{background:#fff;color:#131a2b;border-color:#fff}#dock .vals input{font-size:20px;font-weight:600}
+#dock button{min-height:44px;padding:8px 12px;font-size:15px;border-width:1.5px}
+#dock .more{margin-top:10px;display:grid;gap:10px}
+#foot{position:sticky;bottom:0;z-index:4;background:var(--blue);color:#fff;padding-block:10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+#foot b{font:700 24px/1 "Barlow Condensed",sans-serif}#foot span{font-size:14px;display:block}
+#toast{position:fixed;left:16px;right:16px;bottom:90px;margin:auto;max-width:520px;background:#131a2b;color:#fff;border:1.5px solid #ffffff55;padding:12px 16px;border-radius:8px;z-index:9;font-weight:500}
+#saveState{font-size:14px;font-weight:500}
+@media(max-width:520px){#saveState{display:none}}
+</style></head><body>
+<div id="home">
+ <header id="hero" class="band">
+  <div class="txt"><div><h1>Peta ukur tapak</h1><p>Ambil gambar, dapat peta bernombor dengan kotak kosong. Di tapak, ukur dan isi saja.</p></div>
+  <div class="row"><button class="go" id="new">Mula dengan gambar</button><button id="demo">Buka contoh</button></div></div>
+  <svg id="art" viewBox="0 95 1200 640" role="img" aria-label="Gambar dapur kosong di sebelah kiri bertukar jadi pelan biru dengan nombor dan kotak ukuran di sebelah kanan"></svg>
+ </header>
+ <main id="list" class="band"><h2>Projek saya</h2><div id="projs" class="projs"></div></main>
+</div>
+<div id="proj" hidden>
+ <header id="top" class="band"><button id="back">Kembali</button><h1 id="ttl"></h1><span id="saveState" role="status"></span></header>
+ <div class="band">
+  <details id="info"><summary>Maklumat projek</summary><div class="grid">
+   <label>Nama projek<input type="text" id="f-name" maxlength="80"></label>
+   <label>Jenis kerja<select id="f-type"></select></label>
+   <label>Alamat / pelanggan<input type="text" id="f-client" maxlength="120"></label>
+   <label>Nota untuk AI<textarea id="f-note" maxlength="600" placeholder="Contoh: kabinet L, sinki kekal, nak tambah island"></textarea></label></div>
+   <div class="row" style="margin-top:12px"><button id="del" class="bad">Padam projek</button></div></details>
+  <section id="gen" aria-live="polite"><div class="row"><p id="genmsg"></p><div class="row"><button id="addp">Tambah gambar</button><button class="go" id="run">Jana peta ukuran</button><button id="stop" hidden>Henti</button></div></div></section>
+  <nav id="tabs" aria-label="Paparan"></nav>
+  <main id="work" class="two"><section id="stage"><div id="box"></div><div class="row tools" id="tools"></div><ul id="notes"></ul></section><section id="items"></section></main>
+ </div>
+ <div id="dock" class="band" hidden></div>
+ <footer id="foot" class="band"><div><b id="cnt"></b><span id="cnt2"></span></div><div class="row"><button id="csv">CSV</button><button class="go" id="pdf">Simpan PDF</button></div></footer>
+</div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<div id="toast" role="status" hidden></div>
+<script src="katalog.js"></script>
+<script src="app.js"></script>
+<script src="pdf.js"></script>
+</body></html>
