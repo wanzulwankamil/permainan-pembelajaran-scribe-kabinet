@@ -9,7 +9,7 @@ E2,E3=2085,1840
 S0,S1,SY0,SY1=1320,2260,110,520; HB0,HB1,HX0,HX1=680,1380,130,520; sw=2160; swz=1457
 W,Hh=842,595; c=canvas.Canvas(OUT,pagesize=(W,Hh)); c.setTitle('Peta ukur: dapur L')
 INK,SOFT,RED,BLUE,YEL=X('#131a2b'),X('#5a6478'),X('#d9260f'),X('#1b46c2'),X('#ffd52e')
-F0,F1,F2,F3=X('#ffffff'),X('#f1f3f7'),X('#dfe3eb'),X('#b9c0ce'); DK=X('#6d7689'); GL=X('#e2edfb')
+F0,F1,F2,F3=X('#ffffff'),X('#f1f3f7'),X('#dfe3eb'),X('#b9c0ce'); PINK=X('#ffc9c0'); DK=X('#6d7689'); GL=X('#e2edfb')
 items=[]; pageitems=[]; title=''; pno=0
 def txt(s,x,y,z=8,b=0,col=INK,al='l'):
     c.setFillColor(col); c.setFont('Helvetica-Bold' if b else 'Helvetica',z); {'l':c.drawString,'c':c.drawCentredString,'r':c.drawRightString}[al](x,y,s)
@@ -211,7 +211,7 @@ dim(M(1250,T),M(1250,H),'Atas jubin ke bawah cornice (ruang kabinet atas)',t=.45
 dim(M(1900,H),M(1900,ZC),'Cornice',['Tinggi','Unjur'],s=(0,-22))
 dim(M(3390,0),M(3390,ft),'Lantai ke atas bingkai panel atas pintu',crit=0,t=.93)
 dim(M(d0,ft+130),M(d1,ft+130),ref=R['pW'])
-dim(M(420,Cz),M(420,T),'Atas kaunter ke atas jubin',t=.62); dim(M(1650,TB),M(1650,T),'Tinggi jalur jubin hitam',crit=0)
+dim(M(420,Cz),M(420,T),'Atas kaunter ke atas jubin',t=.62); keep('aj'); dim(M(1650,TB),M(1650,T),'Tinggi jalur jubin hitam',crit=0)
 dim(M(0,Cz+20),M(HB0,Cz+20),'Penjuru ke tepi dapur gas',t=.62,s=(0,20))
 dim(M(PF,270,D),M(LA-LG,270,D),'Bawah kaunter A: penjuru dinding ke kaki',t=.86)
 dim(M(LA-LG,-60,D),M(LA,-60,D),'Tebal kaki kaunter A',s=(-52,-4))
@@ -219,7 +219,7 @@ dim(M(1740,Cz-TH,D),M(1740,Cz,D),'Tebal papan kaunter',s=(4,-23)); keep('pt')
 dim(M(LA,Cz,D),M(LA,0,D),ref=R['kH'],t=.35)
 for k,x,y in(('E1',sw+10,1575),('E2',2090,1180),('E3',1820,1180),('G1',1250,600),('H1',1030,1900)): tag(k,*M(x,y))
 line(M(1030,1900),M(1030,1400),.5,BLUE,([2,2],0))
-legend(refs=[R['hsil'],R['pW'],R['kH']]); nota(['Kotak biru = poin. Isi di m/s 8.','Bahagian berlorek = kaunter B dipotong supaya dinding A nampak.','Plinth: butiran di m/s 6.']); done()
+legend(refs=[R['hsil'],R['pW'],R['kH']]); nota(['Kotak biru = poin. Isi di m/s 8.','Bahagian berlorek = kaunter B dipotong supaya dinding A nampak.','Plinth: butiran di m/s 5. Backsplash: m/s 6.']); done()
 
 # ---------- 3. Dinding B ----------
 page('Dinding B, perspektif 1 titik','Dinding sinki, tingkap dan peti ais')
@@ -249,24 +249,9 @@ dim(M(PF,-60,D),M(LB-LG,-60,D),'Bawah kaunter B: penjuru dinding ke kaki',t=.4)
 dim(M(LB-LG,-60,D),M(LB,-60,D),'Tebal kaki kaunter B',s=(48,-3))
 dim(M(2640,1800),M(WB,1800),'Jubin bertukar corak: jarak dari dinding C',t=.5)
 for k,x,y in(('W1',tap1-190,Cz+150),('W2',tap2+120,Cz+330),('W3',2250,330),('W4',tr1-130,400),('W5',tr2-130,330),('W6',2240,190),('E4',2470,1575)): tag(k,*M(x,y))
-legend(refs=[R['wW'],R['wH']]); nota(['Kotak biru = poin. Isi di m/s 8.','Corak jubin bertukar di belakang peti ais. Alih peti ais untuk cari garisan sebenar.','Plinth: butiran di m/s 6.']); done()
+legend(refs=[R['wW'],R['wH']]); nota(['Kotak biru = poin. Isi di m/s 8.','Corak jubin bertukar di belakang peti ais. Alih peti ais untuk cari garisan sebenar.','Plinth: butiran di m/s 5. Backsplash: m/s 6.']); done()
 
-# ---------- 4. Dinding C ----------
-page('Dinding C, perspektif 1 titik','Dinding di sebelah peti ais, sebahagian sahaja nampak dalam gambar'); WC=3600; FD=950; s=.108
-M=cam1(110,84,1,1900); bilik(M,WC,1,0); tepi_jubin(M,0); rc(M,0,WC,0,100,F2,.7); cornice(M,WC,1,0); putus(M,WC,1)
-Q(M,[(20,0,170),(20,830,60),(920,830,60),(920,0,170)],F3,.9); Q(M,[(920,0,170),(920,830,60),(920,830,100),(920,0,210)],F2,.7)
-B1(M,60,fd,WB-f1,WB-f0,30,fh,fr=F2,sd=F3,w=1); a=M(400,800,WB-f0); txt('Peti ais',a[0],a[1],8,0,INK,'c'); txt('(sisi)',a[0],a[1]-10,7,0,INK,'c')
-rc(M,1050,WC-60,140,2350,None,.7,SOFT,dash=([3,3],0)); a=M(2300,1900); txt('Bahagian ini tak nampak penuh dalam gambar.',a[0],a[1],8,0,SOFT,'c'); txt('Lakar apa yang ada: pintu, tingkap, soket, perabot.',a[0],a[1]-11,8,0,SOFT,'c')
-dim(M(0,2950),M(WC,2950),'Panjang penuh dinding C',['Atas','Tengah','Bawah'])
-dim(M(3350,0),M(3350,ZC),'Tinggi siling di hujung dinding C',t=.72)
-dim(M(1500,0),M(1500,100),'Skirting',['Tinggi','Tebal'],s=(0,26))
-dim(M(970,0,100),M(970,830,100),'Papan kayu tersandar (jika kekal)',['P','T','Tebal'],crit=0,t=.93,s=(66,4))
-dim(M(0,fh+260),M(fd,fh+260),'Dinding B ke muka depan peti ais',t=.75,ext=(M(0,fh+260),M(fd,fh)))
-dim(M(1300,1080),M(3100,1080),'Perabot di dinding C',['P','D','T'],crit=0,t=.6)
-dim(M(0,2400),M(1050,2400),'Bukaan / tingkap / pintu di dinding C',['Dari B','Lebar','Tinggi'],crit=0,t=.55)
-legend(); nota(['Ambil satu gambar tegak lurus dinding C supaya bahagian kosong ini boleh dilukis.']); FD=800; done()
-
-# ---------- 5. Pelan ----------
+# ---------- 4. Pelan ----------
 page('Pelan dari atas','Dinding A di kiri, dinding B di atas')
 s=.128; M=(lambda x,y:(118+x*s,Hh-92-y*s)); TK=130; YM=3700
 poly([M(-TK,-TK),M(WB+TK,-TK),M(WB+TK,YM),M(WB,YM),M(WB,0),M(0,0),M(0,YM),M(-TK,YM)],F3,0)
@@ -285,7 +270,7 @@ m=M(2130,1920); c.setDash([2,2],0); c.setStrokeColor(SOFT); c.circle(*m,68*s/.12
 for k in range(5): a=k*math.tau/5+.4; line((m[0]+6*math.cos(a),m[1]+6*math.sin(a)),(m[0]+58*math.cos(a),m[1]+58*math.sin(a)),3,F3)
 txt('Kipas',m[0]+9,m[1]-14,7.5,0,SOFT); txt('Sinki',*M(1480,330),7.5,0,INK,'c')
 m=M(-TK/2,1100); c.saveState(); c.translate(m[0]-9-3,m[1]); c.rotate(90); c.restoreState()
-m=M(700,2850); txt('Dinding A',M(60,1960)[0]-0,M(0,2330)[1]+4,9,1,BLUE); txt('Dinding B',M(300,0)[0],M(0,0)[1]+4.5,9,1,BLUE); txt('Dinding C',M(WB,0)[0]-4,M(0,1500)[1],9,1,BLUE,'r'); txt('Bahagian ini tak nampak dalam gambar',M(WB/2,0)[0],M(0,3560)[1],8,0,SOFT,'c')
+m=M(700,2850); txt('Dinding A',M(60,1960)[0]-0,M(0,2330)[1]+4,9,1,BLUE); txt('Dinding B',M(300,0)[0],M(0,0)[1]+4.5,9,1,BLUE); txt('Dinding C',M(WB,0)[0]-4,M(0,1500)[1],9,1,BLUE,'r')
 top=-340; 
 dim(M(0,top),M(WB,top),ref=R['wB'],ext=(M(0,-TK),M(WB,-TK)))
 dim(M(0,300),M(S0,300),'Penjuru ke tepi kiri sinki',t=.4)
@@ -304,7 +289,7 @@ dim(M(2130,1920),M(WB,1920),'Tengah kipas ke dinding C dan ke dinding B',['C','B
 dim(M(1000,20),M(1000,880),'Lampu siling: dari dinding A dan dinding B',['A','B'],crit=0,t=1,s=(66,-16))
 legend(refs=[R['wB'],R['jp'],R['kA'],R['kB'],R['pW']]); done()
 
-# ---------- 6. Lantai bawah kaunter ----------
+# ---------- 5. Lantai bawah kaunter ----------
 page('Butiran lantai bawah kaunter (plinth)','Pelan dengan papan kaunter dibuka, dan keratan X'); s=.18; M=(lambda x,y:(112+x*s,Hh-88-y*s))
 poly([M(-90,-90),M(LB+260,-90),M(LB+260,0),M(0,0),M(0,LA+160),M(-90,LA+160)],F3,1.2)
 poly([M(0,0),M(LB-LG,0),M(LB-LG,PF),M(PF,PF),M(PF,LA-LG),M(0,LA-LG)],F0,1.3)
@@ -346,18 +331,59 @@ line(M(1130,-60),M(1130,PF+60),.9,BLUE,([6,3],0)); nota(['Daripada gambar: plint
 txt('X',M(1130,0)[0]+3,M(0,PF+58)[1],9,1,BLUE)
 legend(); done()
 
+# ---------- 6. Backsplash dan scribe ----------
+page('Butiran backsplash dan scribe kabinet atas','Jubin timbul dari dinding, jadi belakang kabinet ikut terkesan')
+# dinding A dan B dibentangkan sebaris, penjuru di tengah
+s=.093; UX=28+d0*s+14; VY=304; V0=Cz-60; V1=2560
+def M(u,v): return (UX+u*s,VY+(v-V0)*s*1.18)
+rc(M,-d0-150,WB,Cz,V1,F0,.8); rc(M,-d0,WB,Cz,TB,F1,.4,DK); rc(M,-d0,WB,TB,T,F3,.8); line(M(-d0,(TB+T)/2),M(WB,(TB+T)/2),.4)
+for u in range(-d0+90,2640,170):
+    for v in range(Cz+90,TB-40,110):
+        if not(w0-40<u<w1+40): a=M(u,v); c.setFillColor(F3); c.rect(a[0]-1,a[1]-1,2,2,stroke=0,fill=1)
+rc(M,-d0-150,-d0-22,Cz,V1,F2,.8); rc(M,w0,w1,ws,V1,F2,.8); rc(M,w0+50,w1-50,ws+50,V1,GL,.6); rc(M,f0,f1,Cz,fh,F2,.9); rc(M,-d0-150,WB,Cz-60,Cz,F3,.8); line(M(0,Cz),M(0,V1),1.6)
+rc(M,-sw-43,-sw+43,swz-43,swz+43,F0,.7); rc(M,-sx-140,-sx+140,sz-43,sz+43,F0,.7); rc(M,2540,f0,1411,1497,F0,.7)
+txt('Dinding A',*M(-1250,2390),9,1,BLUE,'c'); txt('Dinding B',*M(560,2390),9,1,BLUE,'c'); txt('Tingkap',*M((w0+w1)/2,1800),7.5,0,SOFT,'c'); txt('Peti ais',*M((f0+f1)/2,1250),7,0,SOFT,'c'); txt('Pintu',M(-d0-86,1200)[0]+3,M(0,V1)[1]+4,7,0,SOFT,'c'); a=M(0,V1); txt('Penjuru',a[0],a[1]+4,7,0,SOFT,'c')
+for k,u in enumerate((-2290,-1030,-110,110,1000,2460)):
+    a=M(u,T); c.setFillColor(RED); c.circle(*a,3,stroke=0,fill=1); txt(f'T{k+1}',a[0]+(6 if k in(0,) else 0),a[1]+6,8,1,RED,'c')
+dim(M(-d0-22,1960),M(-d0,1960),'Sela bingkai pintu ke hujung jubin',['Atas','Bawah'],s=(56,8))
+dim(M(w0,1960),M(w0-60,1960),'Bingkai tingkap terkeluar dari jubin',['Kiri','Kanan'],s=(-62,14))
+dim(M(-sw-43,swz-75),M(-sw+43,swz-75),'Suis / soket terkeluar dari jubin',['E1','E3','E4'],crit=0,s=(30,-34))
+dim(M(-45,1000),M(45,1000),'Grout bucu: lebar',crit=0,s=(40,8))
+# jadual titik
+TP=[f'T{k}' for k in range(1,7)]; ty=276; txt('Ukur pada titik T1 hingga T6 (mm)',20,ty,9.5,1)
+for k,t in enumerate(TP): txt(t,256+k*56+28,ty,8,1,RED,'c')
+for k,(nm,cr) in enumerate((('Jubin hitam terkeluar dari plaster',1),('Mozek putih terkeluar dari plaster',1),('Atas jubin ke garis laser (rata atau tidak)',1),('Grout atas jubin: tinggi',0))):
+    it=item(nm,TP,cr); y=ty-15-k*18; bubble(it['n'],28,y,cr); txt(nm,40,y-2.5,7.8)
+    for q_ in range(6): field(it['n'],q_,256+q_*56,y-7.5,56,15)
+by={i['name']:i for i in items}
+# tiga cara kabinet atas duduk
+yb,yt,yj=34,160,104
+def sek(x,jd,ls,cara):
+    c.acroForm.checkbox(name=f'cara_{cara}',x=x,y=177,size=10,borderWidth=.8,fillColor=white,buttonStyle='check'); txt(jd,x+15,179,8.5,1)
+    X=x+24; poly([(x+4,yb),(X,yb),(X,yt+10),(x+4,yt+10)],F3,.9); poly([(X,yb),(X+11,yb),(X+11,yj),(X,yj)],DK,.8); poly([(X,yj),(X+11,yj),(X,yj+7)],F0,.6)
+    for k,l in enumerate(ls): txt(l,x+4,24-k*0 if len(ls)==1 else 26-k*8.5,7,0,SOFT)
+    return X
+X=sek(20,'1. Di atas jubin',['Tak perlu scribe.'],1); poly([(X,yj+16),(X+84,yj+16),(X+84,yt+4),(X,yt+4)],F1,1); txt('Kabinet',X+42,yj+34,7.5,0,INK,'c')
+X=sek(215,'2. Bertindih, scribe',['Panel tepi ditakuk ikut jubin dan grout.'],2); yc=yj-44; poly([(X,yj+9),(X+13,yj+9),(X+13,yc),(X+84,yc),(X+84,yt+4),(X,yt+4)],F1,1); txt('Kabinet',X+48,yj+14,7.5,0,INK,'c')
+dim((X+104,yc),(X+104,yj),'Takuk scribe',['Tinggi','Dalam'],s=(44,-24),ext=((X+84,yc),(X+11,yj)))
+X=sek(445,'3. Bertindih, tak scribe',['Kabinet tergantung renggang dari dinding.'],3); poly([(X,yj+7),(X+11,yj),(X+11,yt+4),(X,yt+4)],PINK,0); poly([(X+11,yc),(X+95,yc),(X+95,yt+4),(X+11,yt+4)],F1,1); txt('Kabinet',X+53,yj+14,7.5,0,INK,'c')
+line((X+5,yt-8),(X+40,yt-8),.7,RED,([2,2],0)); txt('Sela',X+42,yt-10.5,7,0,RED)
+yy=legend(refs=[R['aj']])
+pl=item('Rancangan: atas kaunter ke bawah kabinet atas'); bubble(pl['n'],635,yy-6,1); txt(pl['name'],648,yy-8.5,7.8); field(pl['n'],0,648,yy-30,60,15)
+nota([f"Daripada gambar, jubin habis lebih kurang {round((T-Cz)/10)*10} mm dari atas kaunter. Kabinet atas yang turun lebih rendah daripada itu akan bertindih dengan jubin.",'Tanda satu daripada tiga cara dalam lukisan. Kalau cara 2, takuk ikut bacaan paling besar antara T1 hingga T6.','Tebal jubin dalam lukisan dibesarkan.'],112); done()
+
 # ---------- 7. Potongan ----------
 page('Potongan kaunter dan ketepatan dinding','Potongan melalui sinki, dinding B'); s=.36; M=proj(110,120,s)
 rc(M,-110,0,-90,1190,F3,1); rc(M,-110,1250,-90,0,F3,1); rc(M,0,14,PL,1190,F0,.6); rc(M,0,PF,0,PL,F2); rc(M,0,MZ,0,PL,F3,.6); rc(M,0,D,Cz-TH,Cz,F3,1.2); rc(M,SY0,SY1-30,660,Cz-TH,F0,.8); rc(M,SY0,SY1-30,Cz-TH,Cz,F0,.8); rc(M,SY0+12,SY1-42,672,Cz+1,F1,0)
 rc(M,265,335,420,660,F0); line(M(300,420),M(300,380),6,F3); line(M(80,Cz),M(80,1130),3); line(M(80,1130),M(230,1130),3); line(M(230,1130),M(230,1080),3)
 txt('Dinding B',M(-55,0)[0]-22,M(0,1205)[1],9,1,BLUE); txt('Mangkuk sinki',*M(300,735),7.5,0,SOFT,'c');  
 line(M(1150,-20),M(1150,1190),.7,SOFT,([5,3],0)); txt('Garis tegak laser',*M(1165,1170),7.5,0,SOFT)
-dim(M(0,985),M(D,985),'Dalam kaunter B',['Kiri','Kanan'],t=.68); dim(M(D+60,Cz-TH),M(D+60,Cz),ref=R['pt'],ext=(M(D,Cz-TH),M(D,Cz))); txt('Mozek',*M(120,PL+8),7.5,0,SOFT); txt('Granit',*M(420,PL+8),7.5,0,SOFT); txt('Plinth: ukur di m/s 6',*M(D+40,12),8,0,SOFT); dim(M(560,660),M(560,Cz),'Dalam mangkuk sinki dari atas kaunter',s=(78,-28),ext=(M(SY1-30,660),M(560,Cz)))
+dim(M(0,985),M(D,985),'Dalam kaunter B',['Kiri','Kanan'],t=.68); dim(M(D+60,Cz-TH),M(D+60,Cz),ref=R['pt'],ext=(M(D,Cz-TH),M(D,Cz))); txt('Mozek',*M(120,PL+8),7.5,0,SOFT); txt('Granit',*M(420,PL+8),7.5,0,SOFT); txt('Plinth: ukur di m/s 5',*M(D+40,12),8,0,SOFT); dim(M(560,660),M(560,Cz),'Dalam mangkuk sinki dari atas kaunter',s=(78,-28),ext=(M(SY1-30,660),M(560,Cz)))
 
 dim(M(14,1080),M(1150,1080),'Dinding A: garis tegak ke dinding',['Atas','Tengah','Bawah'],t=.62)
 dim(M(14,1150),M(1150,1150),'Dinding B: garis tegak ke dinding',['Atas','Tengah','Bawah'],t=.62)
-x,y=628,legend(refs=[R['pt']]); y-=6; txt('Tak nampak dalam gambar',x,y,10,1); y-=20
-for n,p,k in(('Panjang penuh dinding A',None,1),('Jubin lantai',['P','L'],0),('Ruang udara peti ais',['Atas','Tepi','Blkg'],0),('Laluan paling sempit bawa masuk',['Lebar','Tinggi'],1)):
+x,y=628,legend(refs=[R['pt']]); y-=6; txt('Ukuran tambahan',x,y,10,1); y-=20
+for n,p,k in(('Jubin lantai',['P','L'],0),('Ruang udara peti ais',['Atas','Tepi','Blkg'],0),('Laluan paling sempit bawa masuk',['Lebar','Tinggi'],1)):
     it=item(n,p,k); bubble(it['n'],x+7,y,k); txt(n,x+18,y+3 if 0 else y-2.5,7.8); y-=21
     for i,cp in enumerate(it['parts']): field(it['n'],i,x+18+i*44,y-4,42,14,cp)
     y-=15
@@ -398,7 +424,7 @@ done()
 # ---------- 9. Semakan ----------
 page('Semakan sebelum balik','Tanda bila setiap nombor sudah diisi'); 
 for i,l in enumerate(('Projek','Tarikh ukur','Diukur oleh')): xx=20+i*200; txt(l,xx,Hh-48,8,0,SOFT); c.acroForm.textfield(name='maklumat_%d'%i,x=xx+52,y=Hh-54,width=130,height=15,borderWidth=.5,fillColor=white,fontSize=9)
-cw=268; y0=Hh-76; chk=[i for i in items if str(i['n'])[0]!='X']; rows=math.ceil(len(chk)/3); RH=14.9; sk=next(i['n'] for i in items if i['name'].startswith('Semak siku'))
+cw=268; y0=Hh-76; chk=[i for i in items if str(i['n'])[0]!='X']; rows=math.ceil(len(chk)/3); RH=14.3; sk=next(i['n'] for i in items if i['name'].startswith('Semak siku'))
 for i,it in enumerate(chk):
     x=20+(i//rows)*cw; y=y0-(i%rows)*RH; c.acroForm.checkbox(name=f'siap_{it["n"]}',x=x,y=y-2,size=10,borderWidth=.8,fillColor=white,buttonStyle='check'); txt(str(it['n']),x+14,y,8.5,1); nm=simpleSplit(it['name'],'Helvetica',8,196)[0]; nm=nm if nm==it['name'] else nm+'…'; txt(nm,x+32,y,8); txt(f"m/s {it['page']}",x+cw-12,y,7,0,SOFT,'r')
 y=y0-rows*RH-6
