@@ -185,12 +185,66 @@ def v2():
     v.line((PO,0,LEN-10),(PO,TOP-14,LEN-10))
     for z in (550,1150,1750): v.line((PO,SB,z),(PO,TOP-14,z))
     return v
+class Plan:
+    """Pandangan atas: x ke kanan, d ke bawah. Dinding sinki di atas, sama arah dengan view 1."""
+    K=1500/5500
+    def __init__(s): s.o=[]
+    def q(s,ps): return ' '.join('%.1f,%.1f'%((x+350)*s.K,(d+400)*s.K) for x,d in ps)
+    def poly(s,ps,fill='#fff',cls='m'): s.o.append(f'<polygon points="{s.q(ps)}" fill="{fill}" class="{cls}"/>')
+    def R(s,x0,x1,d0,d1,**k): s.poly([(x0,d0),(x1,d0),(x1,d1),(x0,d1)],**k)
+    def line(s,*ps,cls='j'): s.o.append(f'<polyline points="{s.q(ps)}" fill="none" class="{cls}"/>')
+    def circ(s,x,d,r,**k): s.poly([(x+r*math.cos(i*math.pi/18),d+r*math.sin(i*math.pi/18)) for i in range(36)],**k)
+
+def plan():
+    v=Plan(); WT=150; B='#bdbdbd'                     # tebal dinding: anggaran
+    # sambungan jubin lantai
+    for k in range(9): v.line((95+600*k,0),(95+600*k,4530),cls='f')
+    for k in range(7): v.line((0,370+600*k),(5150,370+600*k),cls='f')
+    v.R(W+2,5200,-400,0,cls='x'); v.R(-350,-WT,-400,5300,cls='x')
+    # dinding yang dipotong
+    v.poly([(-WT,-WT),(W,-WT),(W,0),(0,0),(0,2400),(-WT,2400)],B)
+    v.poly([(-WT,3780),(0,3780),(0,4030),(-300,4030),(-300,3880),(-WT,3880)],B)
+    v.poly([(1335,3910),(1500,3910),(1500,4530),(5000,4530),(5000,4530+WT),(1335,4530+WT)],B)
+    for x,d0,d1 in ((-300,3820,4090),(5000,4470,4740)):  # tanda potong: dinding bersambung
+        m=(d0+d1)/2; v.line((x,d0),(x,m-30),(x-35,m-12),(x+35,m+12),(x,m+30),(x,d1),cls='n')
+    # jubin timbul dari plaster
+    v.poly([(0,0),(W,0),(W,-WT),(W+T,-WT),(W+T,T),(T,T),(T,2300),(0,2300)],cls='n')
+    v.R(0,12,3890,4030,cls='n')                       # skirting
+    # pintu gelangsar: bukaan, daun, rel atas (putus-putus), pemegang
+    v.line((-WT,2400),(-WT,3780),cls='n'); v.line((0,2400),(0,3780),cls='j')
+    v.R(12,45,2310,3800,fill='#8a8a8a',cls='n')
+    for a,b in ((2370,2840),(2885,3300),(3345,3740)): v.R(22,35,a,b,cls='n')
+    v.R(45,72,3750,3785,cls='n'); v.R(0,80,2290,3890,fill='none',cls='h')
+    # meja L
+    v.poly([(T,T),(PO,T),(PO,LEN),(PI,LEN),(PI,CD),(T,CD)])
+    for x in range(445,3300,600): v.line((x,T),(x,CD))
+    for d in (CD,1150,1750): v.line((PI,d),(PO,d))
+    t=14; v.line((T,CD-t),(PI+t,CD-t),(PI+t,LEN-t),(PO-t,LEN-t),(PO-t,T),cls='j')
+    # garisan tersembunyi: tapak masuk ke dalam dan kaki meja
+    e=SET; v.line((T,CD-e),(PI+e,CD-e),(PI+e,LEN-LEG),cls='h'); v.line((PO-e,T),(PO-e,LEN-LEG),cls='h'); v.line((PI,LEN-LEG),(PO,LEN-LEG),cls='h')
+    # sinki, paip, paip buang di bawah
+    v.R(2641,3084,116,444); v.R(2655,3070,130,430,fill='#d0d0d0',cls='n'); v.R(2690,3035,160,400,fill='#e2e2e2',cls='n')
+    for a,b in (((2655,130),(2690,160)),((3070,130),(3035,160)),((3070,430),(3035,400)),((2655,430),(2690,400))): v.line(a,b,cls='n')
+    v.circ(2862,280,45,cls='n'); v.circ(2862,280,28,cls='j')
+    v.circ(2884,85,28,cls='n'); v.poly([(2872,96),(2957,244),(2981,230),(2896,74)],cls='n'); v.circ(2884,85,13,cls='j')
+    v.circ(3090,150,46,fill='none',cls='h'); v.circ(3090,150,22,fill='none',cls='h')
+    v.R(2736,2764,T,110,fill='none',cls='h')
+    # injap dinding dan titik wayar
+    v.R(978,1062,T,T+8,cls='n'); v.R(1006,1034,T+8,100,cls='n'); v.R(975,1065,90,108,cls='n')
+    v.R(1580,1730,T,62,cls='n'); v.circ(1660,43,10,fill='#111',cls='n')
+    # peti sejuk (muka menghadap dapur)
+    v.R(1700,2520,3730,4430,fill='#f6f6f6'); v.R(1700,2520,3670,3730); v.line((2085,3670),(2085,3730),cls='n'); v.R(1760,2020,3650,3670,cls='n')
+    # lekuk siling di atas (putus-putus halus)
+    for z in (0,130): v.R(460+z,4080-z,750+z,3490-z,fill='none',cls='c')
+    for z in (0,54): v.R(960+z,3650-z,1260+z,2950-z,fill='none',cls='c')
+    for x,d in [(x,d) for x in (1476,2311,3175) for d in (1060,3190)]+[(820,2114),(3844,2130)]: v.circ(x,d,48,fill='none',cls='c')
+    return v
 CSS='''@page{size:A4 portrait;margin:0}body{margin:0}.pg{width:210mm;height:296.5mm;break-after:page;display:flex;align-items:center;justify-content:center;background:#fff}
-svg{display:block;border:.3mm solid #111}polygon,polyline{stroke-linejoin:round}.m{stroke:#111;stroke-width:2.4}.n{stroke:#222;stroke-width:1.3}.j{stroke:#888;stroke-width:.9}.f{stroke:#c4c4c4;stroke-width:.8}'''
-page=lambda v,b:f'<div class="pg"><svg viewBox="{b}" width="196mm" height="{196*2060/1500:.1f}mm">{"".join(v.o)}</svg></div>'
-html=f'<meta charset=utf-8><style>{CSS}</style>'+page(v1(),'-10 0 1500 2060')+page(v2(),'0 0 1500 2060')
+svg{display:block;border:.3mm solid #111}polygon,polyline{stroke-linejoin:round}.m{stroke:#111;stroke-width:2.4}.n{stroke:#222;stroke-width:1.3}.j{stroke:#888;stroke-width:.9}.x{stroke:none}.h{stroke:#444;stroke-width:1.2;stroke-dasharray:7 4}.c{stroke:#999;stroke-width:.9;stroke-dasharray:12 4 2 4}.f{stroke:#c4c4c4;stroke-width:.8}'''
+page=lambda v,b,h=2060:f'<div class="pg"><svg viewBox="{b} 1500 {h}" width="196mm" height="{196*h/1500:.1f}mm">{"".join(v.o)}</svg></div>'
+html=f'<meta charset=utf-8><style>{CSS}</style>'+page(v1(),'-10 0')+page(v2(),'0 0')+page(plan(),'0 0',1450)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None); g=b.new_page(viewport=dict(width=794,height=1123),device_scale_factor=3); g.set_content(html)
     g.pdf(path=f'{OUT}/dapur-1-point-perspective.pdf',prefer_css_page_size=True,print_background=True)
-    for e,n in zip(g.query_selector_all('.pg'),['view-1','view-2']): e.screenshot(path=f'{OUT}/{n}.png')
+    for e,n in zip(g.query_selector_all('.pg'),['view-1','view-2','plan']): e.screenshot(path=f'{OUT}/{n}.png')
     b.close()
