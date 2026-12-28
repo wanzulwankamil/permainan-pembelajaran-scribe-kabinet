@@ -8,7 +8,7 @@ OUT=os.path.dirname(os.path.abspath(__file__)); F=775; NEAR=60; EYE=1630
 # --- UKURAN SITE (dari foto bertanda) ---
 T=25                                      # jubin timbul dari plaster
 TOP,SB=860,774                            # atas meja, bawah slab (86)
-PL=75                                     # tinggi tapak (diukur di sinki; dapur gas dianggap sama)
+PL=75                                     # tinggi tapak (sinki dan dapur gas, disahkan)
 UE,WE=T+3340,T+3207                       # hujung meja sinki, hujung meja dapur gas
 DU,DW=UE-2745,WE-2623                     # muka depan meja dapur gas (u), muka depan meja sinki (w)
 LEG,LEGK,SET=107,108,33
@@ -327,7 +327,7 @@ def dimB():
     d((PKU,PKW0,560),(PKU,PKW,560),'110',lab=(470,1365)); d((0,PKW+70,PL),(PKU,PKW+70,PL),'483',lab=(630,1475))
     d((PKU,PKW,350),(u,WE-LEGK,350),'1403'); d((u,WE-LEGK,250),(u,WE,250),'108',lab=(960,1600))
     d((u-SET,1100,PL),(u,1100,SB),'705 / 707'); d((0,1350,PL),(u-SET,1350,PL),'586 / 593',lab=(395,1520))
-    d((PKU,PKW0+55,PL),(u-SET,PKW0+55,PL),'101',lab=(560,1625))
+    d((PKU,PKW0+55,PL),(u-SET,PKW0+55,PL),'101',lab=(560,1625)); d((u-SET,2300,0),(u-SET,2300,PL),'75',lab=(790,1625))
     d((FU+720,WE,560),(FU+720,WR,560),'1135')
     d((850,WR,0),(850,WR,HB),'2380',t=.5,side=-1)
     v.o.append(dsvg(v.scr(v.cam((900,WR-50,HB))),v.scr(v.cam((900,WR-50,HB+80))),'50 × 80',lab=(1330,560)))
@@ -409,7 +409,7 @@ def elevB():
     d((T,1080),(WE,1080),'3207',t=.75); d((DW,-90),(WE,-90),'2623',ext=[((DW,0),(DW,-120)),((WE,0),(WE,-120))]); d((WE,-90),(WR,-90),'1135',ext=[((WR,0),(WR,-120))])
     d((HW0,950),(HW1,950),'760',ext=[((HW0,TOP),(HW0,975)),((HW1,TOP),(HW1,975))]); d((HW1,950),(WE,950),'1698',t=.7)
     d((PKW,450),(WE-LEGK,450),'1403'); d((PKW0,560),(PKW,560),'110',lab=(1430,300)); d((WE-LEGK,300),(WE,300),'108',lab=(2950,220))
-    d((950,PL),(950,SB),'705 / 707'); d((2500,SB),(2500,TOP),'86 / 84 / 85',lab=(2500,650))
+    d((950,PL),(950,SB),'705 / 707'); d((2050,0),(2050,PL),'75',lab=(2200,220)); d((2500,SB),(2500,TOP),'86 / 84 / 85',lab=(2500,650))
     d((4060,TOP),(4060,H),'2370',t=.9) if 0 else d((2500,TOP),(2500,H),'2370',t=.85); d((WR+70,0),(WR+70,HB),'2380',t=.4); d((WR-50,HB+80),(WR,HB+80),'50 × 80',lab=(3980,2330))
     d((a+87,1134),(WR,1134),'160'); d((a+43,0),(a+43,1090),'1090'); d((FW,700),(FW+L,700),'920',t=.35); d((FW+120,0),(FW+120,Q),'1800',t=.6)
     return e
@@ -441,9 +441,10 @@ def nota():
       ('Dinding dapur gas, aras meja','25 jubin + 3207 + 1135 = 4367 (diukur 4362)',ok+', beza 5'),
       ('Dinding dapur gas, aras tingkap','1740 + 1450 + 1114 = 4304 (diukur 4362)',bad+', kurang 58'),
       ('Tapak ke tiang tengah, bawah dapur gas','586 − 483 = 103 (diukur 101)',ok),
-      ('Tinggi meja dapur gas','75 + 705/707 + 84–86 = 864–868 (meja sinki 860). 75 ialah tinggi tapak di sinki',ok+', beza 4–8'),
+      ('Tinggi meja dapur gas','75 + 705/707 + 84–86 = 864–868 (meja sinki 860)',ok+', beza 4–8'),
+      ('Jubin 25 mm','Hanya di atas meja. Bawah meja terus ke plaster',ok+', disahkan'),
       ('Plug power peti sejuk','1090 dari lantai, 160 dari dinding tepi (belakang peti)',ok+', disahkan'),
-    ))+'<h2>Belum ada ukuran (dilukis ikut anggaran foto)</h2><div style="width:100%">Dalam lekuk tingkap sinki; saiz plug peti sejuk; pintu; soket kecil di bucu dinding sinki; tinggi atas jubin di dinding dapur gas; dalam lekuk tingkap dapur gas; kedudukan paip buang; tinggi tapak bawah dapur gas (dianggap 75, sama macam sinki).</div></div>'
+    ))+'<h2>Belum ada ukuran (dilukis ikut anggaran foto)</h2><div style="width:100%">Dalam lekuk tingkap sinki; saiz plug peti sejuk; pintu; soket kecil di bucu dinding sinki; tinggi atas jubin di dinding dapur gas; dalam lekuk tingkap dapur gas; kedudukan paip buang.</div></div>'
 if __name__=='__main__':
     html=f'<meta charset=utf-8><style>{CSS}</style>'+page(dimA().o,-60,330,1560,1420,'1. Perspektif: dinding sinki')+page(dimA2().o,-60,330,1560,1130,'2. Perspektif: dinding sinki, atas meja')+page(dimB().o,-60,330,1560,1420,'3. Perspektif: dinding dapur gas')+page(dimPlan().o,0,0,1500,1480,'4. Plan: atas meja')+page(dimPlanB().o,0,0,1500,1480,'5. Plan: bawah meja')+page(elevA().o,0,0,1500,1135,'6. Elevation: dinding sinki')+page(elevB().o,0,0,1500,1135,'7. Elevation: dinding dapur gas')+nota()
     with sync_playwright() as p:
