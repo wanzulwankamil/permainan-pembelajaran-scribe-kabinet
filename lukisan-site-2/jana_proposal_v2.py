@@ -5,9 +5,9 @@ OAK,OAK2,WHT,WHT2,BLK='#dcbd92','#c7a677','#f6f2e9','#e2dccf','#2b2b2b'
 WB,WT,WDp=1580,2380,363          # bawah/atas wall cabinet, muka depan dari plaster (25 jubin + 320 + 18)
 BF,BH0,BH1=568,80,750            # muka depan base dari plaster, bawah/atas pintu
 # --- modul: (kod, mula, tamat) ---
-SB_=[('B1',2655,3255),('B2',2055,2655),('B3',1105,2055),('B4',618,983)]
-HB_=[('B5',705,1155),('B6',1155,1605),('B7',1747,2197),('B8',2197,2647),('B9',2647,3097)]   # B6 = tong gas bawah dapur gas
-SW_=[('W3',375,1065)]
+SB_=[('B1',2641,3241),('B2',2041,2641),('B3',1111,2041),('B4',618,983)]
+HB_=[('B5',705,1155),('B6',1155,1605),('B7',1733,2183),('B8',2183,2633),('B9',2633,3083)]   # B6 = tong gas bawah dapur gas
+SW_=[('W3',415,1065)]
 TW=(2250,3360); C2=(2268,2974); C1=(2992,3342); TWd=425; SHF=1190   # menara alat T3 atas meja, rak oven
 LC=(130,200,340)                     # satu pembahagian laci untuk semua
 HW_=[('W4',30,700),('W5',704,1604),('W6',1608,2408),('W7',2408,3208)]
@@ -46,15 +46,15 @@ def base_sinki(v):
     for k,a,b in SB_[:2]: laci(v,'S',a,b,LC)
     k,a,b=SB_[2]; m=(a+b)/2; pan(v,'S',BF,a,m,BH0,BH1); pan(v,'S',BF,m,b,BH0,BH1)
     k,a,b=SB_[3]; pan(v,'S',BF,a,b,BH0,BH1)
-    v.W(BF,983,1105,BH0,SB-6,fill=OAK2,cls='n')
+    v.W(BF,983,1111,BH0,SB-6,fill=OAK2,cls='n'); v.W(BF,3241,3258,BH0,SB-6,fill=OAK2,cls='n')
 def base_gas(v):
     v.U(BF-2,568,WE-LEGK,PL,SB-8,fill='#4a4036',cls='n')
-    v.U(BF,568,705,BH0,SB-6,fill=OAK2,cls='n'); v.U(BF,1605,1747,BH0,SB-6,fill=OAK2,cls='n'); v.U(BF,3097,3124,BH0,SB-6,fill=OAK2,cls='n')
+    v.U(BF,568,705,BH0,SB-6,fill=OAK2,cls='n'); v.U(BF,1605,1733,BH0,SB-6,fill=OAK2,cls='n'); v.U(BF,3083,3124,BH0,SB-6,fill=OAK2,cls='n')
     laci(v,'K',705,1155,LC)
     pan(v,'K',BF,1155,1605,BH0,BH1)
     v.U(BF,1163,1597,95,155,fill=BLK,cls='x')
     for i in range(1,12): v.line((BF,1163+i*36,97),(BF,1163+i*36,153),cls='j')
-    laci(v,'K',1747,2197,LC); laci(v,'K',2197,2647,LC); laci(v,'K',2647,3097,LC)
+    laci(v,'K',1733,2183,LC); laci(v,'K',2183,2633,LC); laci(v,'K',2633,3083,LC)
 def wall_sinki(v):
     for k,a,b in SW_:
         box(v,a,b,T,WDp,WB,WT,WHT,WHT2); m=(a+b)/2
@@ -64,7 +64,7 @@ def wall_gas(v):
     for k,a,b in order:
         h0=1800 if k in('W6','W7') else (WB+45 if k=='W5' else WB)
         box(v,0,WDp,a,b,h0,WT,WHT,WHT2)
-        if k=='W4': v.U(WDp,a,378,h0,WT,fill=WHT2,cls='n'); pan(v,'K',WDp,378,b,h0,WT,WHT,'bot')
+        if k=='W4': v.U(WDp,a,383,h0,WT,fill=WHT2,cls='n'); pan(v,'K',WDp,383,b,h0,WT,WHT,'bot')
         else: m=(a+b)/2; pan(v,'K',WDp,a,m,h0,WT,WHT,'bot'); pan(v,'K',WDp,m,b,h0,WT,WHT,'bot')
         if k=='W5': box(v,0,500,a,b,WB,WB+45,'#3a3a3a','#555')
 def menara(v):
@@ -73,8 +73,8 @@ def menara(v):
     D='#c49c69'; F=TWd
     def ruang(a,b,h0,h1):
         v.W(T,a,b,h0,h1,fill=D,cls='n'); v.U(b,T,F,h0,h1,fill='#b48a58',cls='n'); v.P(h0,a,b,T,F,fill='#d3ad7b',cls='n')
-    box(v,*TW,T,F,WB,WT,WHT,WHT2)
-    for i in range(3): a=TW[0]+370*i; pan(v,'S',F,a,a+370,WB,WT,WHT,'bot')
+    box(v,*TW,T,F+18,WB,WT,WHT,WHT2)
+    for i in range(3): a=TW[0]+370*i; pan(v,'S',F+18,a,a+370,WB,WT,WHT,'bot')
     ruang(*C1,TOP,WB); ruang(*C2,TOP,SHF); ruang(*C2,SHF+18,WB)
     v.W(T+3,*SL[:2],SL[2],SL[3],fill='#ddd',cls='n'); v.W(T+3,2300,2470,1500,1575,fill='#ddd',cls='n')
     a=2341; box(v,a,a+560,95,415,SHF+26,SHF+298,'#2f2f2f','#555'); v.W(415,a+140,a+535,SHF+55,SHF+268,fill='#6a6a6a',cls='n')
@@ -100,7 +100,7 @@ def tall(v):
     v.P(TB,0,TF,*T1,fill=OAK2,cls='n'); m=sum(T1)/2; pan(v,'K',TF,T1[0],m,TB,WT,OAK,'bot'); pan(v,'K',TF,m,T1[1],TB,WT,OAK,'bot')
     v.W(TP0,0,TF+32,0,WT,fill=OAK); v.U(TF+32,TP0,TP1,0,WT,fill=OAK2)
 def led(v):
-    v.line((380,T+4,WB-6),(1060,T+4,WB-6),cls='led'); v.line((T+4,30,WB-6),(T+4,700,WB-6),cls='led')
+    v.line((420,T+4,WB-6),(1060,T+4,WB-6),cls='led'); v.line((T+4,30,WB-6),(T+4,700,WB-6),cls='led')
 def propA():
     v=V('A'); lantai(v); lampu(v); v.U(UL,0,2650,0,H); v.U(UL,0,2650,0,100,cls='n'); dinding_sinki(v)
     v.U(DU1-50,0,730,8,DH-60,fill='#dcdcdc'); v.poly([(DU1-50,730,8),(DU1-10,730,8),(DU1-10,730,DH-60),(DU1-50,730,DH-60)],'#bbb','n')
@@ -204,18 +204,18 @@ def eA():
     e.R(DU0,DU1,0,DH,fill='#eee'); isi(e,DU0,DU1,900,1200,'Pintu',fs=17); e.R(DU,UE,SB,TOP); e.R(DU-SET,UE-LEG,0,PL,fill='#ddd'); e.R(UE-LEG,UE,0,SB); e.R(T,DU,0,TOP,fill='#c9c9c9'); isi(e,T,DU,200,700,'Meja dapur gas (hujung)')
     for i,t in enumerate((((1,'Stok plastik'),(1,'Bekas snek'),(1,'Tumbler')),((1,'Mangkuk tamu'),(1,'Biskut, bijirin'),(1,'Mug tamu')),((1,'Stok kopi'),(1,'Teh, gula'),(1,'Cawan, gelas')))): modul(e,'T3',TW[0]+370*i,TW[0]+370*(i+1),WB,WT,t,L2)
     e.R(*TW,TOP,WB,fill='#cfae80'); e.R(*C1,TOP,WB,fill='#efe0c8',cls='n'); e.R(*C2,TOP,SHF,fill='#efe0c8',cls='n'); e.R(*C2,SHF+18,WB,fill='#efe0c8',cls='n')
-    modul(e,'W3',375,1065,WB,WT,((1,'Pinggan tamu'),(2,'Rak pengering 2 tingkat|Pinggan, gelas, mangkuk|Dulang titis di bawah')),L2)
+    modul(e,'W3',415,1065,WB,WT,((1,'Pinggan tamu'),(2,'Rak pengering 2 tingkat|Pinggan, gelas, mangkuk|Dulang titis di bawah')),L2)
     e.R(0,WDp,WB,WT,fill='#e8e2d4'); isi(e,0,WDp,WB,WT,'W4 (muka 6)')
-    modul(e,'B1',2655,3255,BH0,BH1,((130,'Sudu, uncang, kopi'),(200,'Mug, cawan harian'),(340,'Botol air, tumbler, jag')),L1)
-    modul(e,'B2',2055,2655,BH0,BH1,((130,'Kutleri'),(200,'Pinggan, mangkuk harian'),(340,'Tong beras 10 kg')),L1)
-    modul(e,'B3',1105,2055,BH0,BH1,((200,'Mangkuk sinki + paip'),(470,'Tong sampah 2 × 15 L   |   Pencuci, span, plastik sampah')),L1)
+    modul(e,'B1',2641,3241,BH0,BH1,((130,'Sudu, uncang, kopi'),(200,'Mug, cawan harian'),(340,'Botol air, tumbler, jag')),L1)
+    modul(e,'B2',2041,2641,BH0,BH1,((130,'Kutleri'),(200,'Pinggan, mangkuk harian'),(340,'Tong beras 10 kg')),L1)
+    modul(e,'B3',1111,2041,BH0,BH1,((200,'Mangkuk sinki + paip'),(470,'Tong sampah 2 × 15 L   |   Pencuci, span, plastik sampah')),L1)
     modul(e,'B4',618,983,BH0,BH1,((270,'Besen, kuali besar'),(400,'Multi cooker, periuk kenduri')),L1)
-    e.R(983,1105,BH0,SB-6,fill='#cfae80',cls='n')
+    e.R(983,1111,BH0,SB-6,fill='#cfae80',cls='n')
     for q in (SL,SR): e.R(*q,fill='#999',cls='n')
     alat(e,3012,3322,TOP,TOP+490,'Dispenser 310 × 470 × 490'); alat(e,2341,2901,SHF+18,SHF+298,'Oven 560 × 320 × 280'); alat(e,2491,2751,TOP+22,TOP+262,'Rice cooker 260×380×240'); e.R(2300,2470,1500,1575,fill='#fff',cls='h')
     e.R(400,1040,1380,1392,fill='#222',cls='x'); isi(e,60,1040,960,1200,'RUANG PENYEDIAAN|KOSONG',fs=17,col='#167a35'); d((2620,SHF+18),(2620,WB),'',calc=True) if 0 else None
     d((2215,TOP),(2215,SHF),'330',fs=15,calc=True); d((2215,SHF+18),(2215,WB),'372',fs=15,calc=True); d((2110,0),(2110,SHF+18),'1208',fs=15,calc=True,t=.93)
-    rantai(d,2440,TW[::-1]); rantai(d,2440,(1065,375)); rantai(d,-85,(3255,2655,2055,1105,983,618))
+    rantai(d,2440,TW[::-1]); rantai(d,2440,(1065,415)); rantai(d,-85,(3241,2641,2041,1111,983,618))
     d((-70,WB),(-70,WT),'800',fs=17,calc=True); d((-70,TOP),(-70,WB),'720',fs=17,calc=True); d((-70,0),(-70,TOP),'860',fs=17)
     kod(e,'T3',*TW,WT)
     for k,a,b in SW_: kod(e,k,a,b,WT)
@@ -231,16 +231,16 @@ def eB():
     modul(e,'W6',1608,2408,1800,WT,((1,'Tupperware besar'),(1,'Tupperware harian + penutup')),L2); modul(e,'W7',2408,3208,1800,WT,((1,'Stok tisu, balang kosong'),(1,'Mi, pasta, tepung, bijirin')),L2)
     modul(e,'B5',705,1155,BH0,BH1,((130,'Muka palsu'),(200,'Kuali leper'),(340,'Periuk harian')),L1)
     modul(e,'B6',1155,1605,BH0,BH1,((1,'TONG GAS|Terus atas tapak batu|Gril bawah, celah atas'),),'#e3efe9')
-    modul(e,'B7',1747,2197,BH0,BH1,((130,'Rempah berlabel'),(200,'Tin, balang rendah'),(340,'Minyak, sos, kicap (berdiri)')),L1)
-    modul(e,'B8',2197,2647,BH0,BH1,((130,'Senduk, sudip'),(200,'Mangkuk adunan'),(340,'Periuk besar, penutup')),L1)
-    modul(e,'B9',2647,3097,BH0,BH1,((130,'Plastik, kerajang'),(200,'Bekas kecil'),(340,'Blender, food processor')),L1)
-    e.R(1605,1747,BH0,SB-6,fill='#cfae80',cls='n'); e.R(HW0,HW1,TOP,TOP+10,fill='#555',cls='n')
+    modul(e,'B7',1733,2183,BH0,BH1,((130,'Rempah berlabel'),(200,'Tin, balang rendah'),(340,'Minyak, sos, kicap (berdiri)')),L1)
+    modul(e,'B8',2183,2633,BH0,BH1,((130,'Senduk, sudip'),(200,'Mangkuk adunan'),(340,'Periuk besar, penutup')),L1)
+    modul(e,'B9',2633,3083,BH0,BH1,((130,'Plastik, kerajang'),(200,'Bekas kecil'),(340,'Blender, food processor')),L1)
+    e.R(1605,1733,BH0,SB-6,fill='#cfae80',cls='n'); e.R(HW0,HW1,TOP,TOP+10,fill='#555',cls='n')
     e.R(TP0,TP1,0,WT,fill='#cfae80',cls='n'); modul(e,'T1',*T1,TB,WT,((1,'Kotak barang, polistirena'),(1,'Barang musim, tong ais')),L1)
     alat(e,FRG,FRG+920,20,1800,'Peti sejuk 920 × 640 × 1800'); a=WR-160-87; e.R(a,a+87,1090,1178,fill='none',cls='pg2')
     e.R(*T2,0,WT,fill=L1); 
     x,y=map(float,e.q([(sum(T2)/2,1100)]).split(',')); e.o.append(f'<text class="it" font-size="15" text-anchor="middle" transform="translate({x+5},{y}) rotate(-90)">Penyapu, mop, dulang, papan</text>')
     isi(e,1720,3150,900,1200,'Meja hidang. Tambah 1 soket berkembar di sini untuk blender',fs=17)
-    rantai(d,2440,(30,700)); rantai(d,2440,(704,1604)); rantai(d,2440,(1608,2408,3208)); rantai(d,2440,(3234,T1[0],T1[1],T2[1])); rantai(d,-85,(705,1155,1605,1747,2197,2647,3097)); rantai(d,-85,(T1[0],T1[1],T2[1]))
+    rantai(d,2440,(30,700)); rantai(d,2440,(704,1604)); rantai(d,2440,(1608,2408,3208)); rantai(d,2440,(3234,T1[0],T1[1],T2[1])); rantai(d,-85,(705,1155,1605,1733,2183,2633,3083)); rantai(d,-85,(T1[0],T1[1],T2[1]))
     d((1154,TOP+10),(1154,WB),'720',fs=17,calc=True); d((3110,1800),(3110,WT),'580',fs=17,calc=True); d((3300,1800),(3300,TB),'60',fs=15,calc=True,lab=(3420,1830)) if 0 else None
     for k,a,b in HW_: kod(e,k,a,b,WT)
     for k,a,b in HB_: kod(e,k,a,b,BH1+8)
@@ -252,14 +252,14 @@ def tb(head,rows,w=None): return '<table><tr>'+''.join(f'<th{f" style=width:{w[i
 def jadual1():
     B=(('B1','600 × 690 × 540','3 laci','Bawah dispenser. Barang minuman satu tempat.'),
        ('B2','600 × 690 × 540','3 laci','Beras bawah rice cooker, pinggan sebelah sinki.'),
-       ('B3','950 × 690 × 540','2 pintu, tiada belakang','Sinki 710 duduk penuh, paip tak ubah. Tong sampah dekat tempat potong.'),
+       ('B3','930 × 690 × 540','2 pintu, tiada belakang','Sinki 710 duduk penuh, paip tak ubah. Tong sampah dekat tempat potong.'),
        ('B4','365 bukaan, kotak ke bucu','1 pintu, 1 rak','Bukaan sebenar kecil, jadi untuk barang besar yang jarang guna.'),
        ('B5','450 × 690 × 540','1 muka palsu, 2 laci','Periuk harian betul-betul bawah dapur gas.'),
        ('B6','450 bukaan, tiada kotak','1 pintu, gril bawah','Tong gas bawah dapur gas. Guna tepi B5 dan tiang batu sahaja, tong duduk terus atas tapak batu.'),
        ('B7','450 × 690 × 540','3 laci','Rempah dan minyak sebelah dapur gas.'),
        ('B8','450 × 690 × 540','3 laci','Periuk besar, ganti ruang yang diambil tong gas.'),
        ('B9','450 × 690 × 540','3 laci','Blender rendah sebab berat. Jag ditanggalkan.'))
-    W=(('W3','690 × 800 × 320','2 pintu + rak pengering','Sebelah sinki.'),
+    W=(('W3','650 × 800 × 320','2 pintu + rak pengering','Sebelah sinki.'),
        ('W4','670 × 800 × 320','1 pintu + panel bucu','Guna bucu tanpa engsel khas.'),
        ('W5','900 × 755 × 320','2 pintu + hood slim 900','Sorok saluran dan soket hood.'),
        ('W6, W7','800 × 580 × 320','2 pintu setiap satu','Guna dinding atas tingkap tanpa tutup cahaya.'))
@@ -268,7 +268,7 @@ def jadual1():
        ('T3 bawah','1110 × 720 × 400','Terbuka, 1 dulang tarik','Rumah oven, rice cooker, dispenser. Duduk atas meja batu.'),
        ('T3 atas','1110 × 800 × 400','3 pintu 370','Tinggi sama dengan W3–W5.'))
     h=('Kod','L × T × D (mm)','Bukaan','Sebab'); w=(9,21,24,46)
-    return '<div class="pg nt2"><h1>8. Senarai modul</h1><div class="col2"><div><h2>Base (bawah meja batu sedia ada)</h2>'+tb(h,B,w)+'</div><div><h2>Wall</h2>'+tb(h,W,w)+'<h2>Tall</h2>'+tb(h,Tt,w)+'</div></div><div class="col2"><div><h2>Senang dibuat</h2><ul><li>Semua kotak lurus. Semua laci 130 / 200 / 340, jadi satu senarai potong.</li><li>Tepi T3 400 dalam: 3 jalur dari papan 1220. T3 dibuat dua kotak, senang angkat.</li><li>Pasang B4 dulu, sebelum B3 dan B5.</li></ul></div><div><ul><li>Jubin timbul 25 dan habis di 1753. Pasang lapik 25 di atas aras tu supaya belakang kabinet rata.</li><li>Sisa ditutup panel scribe: tiang sinki 122, tiang dapur gas 142, bucu 137, hujung 27.</li></ul></div></div></div>'
+    return '<div class="pg nt2"><h1>8. Senarai modul</h1><div class="col2"><div><h2>Base (bawah meja batu sedia ada)</h2>'+tb(h,B,w)+'</div><div><h2>Wall</h2>'+tb(h,W,w)+'<h2>Tall</h2>'+tb(h,Tt,w)+'</div></div><div class="col2"><div><h2>Senang dibuat</h2><ul><li>Semua kotak lurus. Semua laci 130 / 200 / 340, jadi satu senarai potong.</li><li>Tepi T3 400 dalam: 3 jalur dari papan 1220. T3 dibuat dua kotak, senang angkat.</li><li>Pasang B4 dulu, sebelum B3 dan B5.</li></ul></div><div><ul><li>Jubin timbul 25 dan habis di 1753. Pasang lapik 25 di atas aras tu supaya belakang kabinet rata.</li><li>Sisa ditutup panel scribe: dua tiang batu 128 setiap satu, bucu 50 + 137, hujung 17 dan 41.</li></ul></div></div></div>'
 class Mini:
     def __init__(s,ox,oy): s.o=[]; s.ox=ox; s.oy=oy
     K=.128
@@ -277,7 +277,7 @@ class Mini:
 def mini(ox,oy,opt):
     e=Mini(ox,oy); w='#f6f2e9'
     e.R(WU0,WU1,WH0,WH1,fill='#e6edf2',cls='n'); e.R(DU,UE,SB,TOP,cls='n'); e.R(DU,UE,0,SB,fill=OAK,cls='n'); e.R(0,DU,0,TOP,fill='#ddd',cls='n')
-    e.R(375,1065,WB,WT,fill=w,cls='n'); e.R(0,363,WB,WT,fill='#e2dccf',cls='n')
+    e.R(415,1065,WB,WT,fill=w,cls='n'); e.R(0,363,WB,WT,fill='#e2dccf',cls='n')
     hij=lambda a,b:e.R(a,b,TOP,TOP+45,fill='#2fa65a',cls='x')
     al=lambda a,b,h0,h1,t:(e.R(a,b,h0,h1,fill='#4a4a4a',cls='n'),e.o.append('<text class="it" font-size="13" fill="#fff" text-anchor="middle" x="%s" y="%s">%s</text>'%(*e.q([((a+b)/2,(h0+h1)/2-30)]).split(','),t)))
     if opt in 'AB':
@@ -306,7 +306,7 @@ def alir():
     v=plan(); d=lambda u,w:tuple(map(float,v.q([(u,w)]).split(',')))
     v.R(620,1295,T,DW,fill='#bfe6cb',cls='n'); v.R(T,620,T,HW0-15,fill='#bfe6cb',cls='n'); v.R(T,DU,HW1+20,WE-5,fill='#fff0b8',cls='n'); v.R(*TW,T,TWd,fill=OAK,cls='n')
     v.R(3012,3322,45,515,fill='#4a4a4a',cls='n'); v.R(2341,2901,95,415,fill='#4a4a4a',cls='n')
-    v.R(375,1065,T,WDp,fill='none',cls='h'); v.R(0,WDp,30,3208,fill='none',cls='h')
+    v.R(415,1065,T,WDp,fill='none',cls='h'); v.R(0,WDp,30,3208,fill='none',cls='h')
     v.R(0,TF,*T2,fill=OAK,cls='n'); v.R(0,TF+32,TP0,TP1,fill=OAK,cls='n')
     def tx(u,w,t,fs=20,c='#222'):
         x,y=d(u,w); v.o.append(f'<text class="it hl" font-size="{fs}" font-weight="bold" fill="{c}" text-anchor="middle" x="{x}" y="{y}">{t}</text>')
