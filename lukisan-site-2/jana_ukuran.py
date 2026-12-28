@@ -24,7 +24,7 @@ PETI=(920,640,1800)
 TR=13                                     # jubin dalam lekuk tingkap sinki
 H,TILE=TOP+2370,TOP+893                   # siling, atas jubin
 WU1=UE-1125; WU0=WU1-1160                 # tingkap sinki (plaster)
-WH0=TOP+75; WH1=WH0+1410                  # ambang 75 = ANGGARAN, tinggi tingkap 1410 (bacaan kedua 1430)
+WH0=TOP+100; WH1=WH0+1430                 # ambang, tinggi tingkap sinki
 SL=(UE-163-170,UE-163,TOP+595,TOP+595+88) # soket kiri
 SR=(WU0+TR-225-172,WU0+TR-225,TOP+597,TOP+597+86)  # soket kanan
 # --- ANGGARAN (belum diukur) ---
@@ -117,11 +117,11 @@ def tingkap_sinki(v):
     v.W(d,a,b,WH0,WH1,fill=BL)
     def kaca(u0,u1,h0,h1): v.W(d,u0,u1,h0,h1,fill='#f7f7f7',cls='n')
     for x0,x1 in ((a+35,m-28),(m+28,b-35)):
-        kaca(x0,x1,2045,WH1-35)
-        v.W(d,x0,x1,WH0+30,1985,fill='#9c9c9c',cls='n')     # daun tingkap
+        kaca(x0,x1,WH1-300,WH1-35)
+        v.W(d,x0,x1,WH0+30,WH1-360,fill='#9c9c9c',cls='n')     # daun tingkap
         x0+=40; x1-=40; c=(x0+x1)/2
         for p,q in ((x0,c-15),(c+15,x1)):
-            for r,t in ((WH0+75,1280),(1312,1610),(1642,1945)): kaca(p,q,r,t)
+            for r,t in ((WH0+75,WH0+355),(WH0+387,WH0+680),(WH0+712,WH0+1030)): kaca(p,q,r,t)
     for x in (m-45,m+45): v.tube([(x,d+25,1520),(x,d+25,1400)],11)
     # lekuk (reveal): plaster di atas, jubin timbul di bawah
     for u,i in ((a,1),(b,-1)):
@@ -305,11 +305,11 @@ def dimA2():
     d((x,0,TOP),(x,0,H),'2370',t=.72); d((2560,T,TOP),(2560,T,TILE),'893',t=.42)
     d((UE,0,2010),(WU1,0,2010),'1125',t=.6); d((WU1,0,2010),(WU0,0,2010),'1160')
     d((UE,T,1330),(WU1-TR,T,1330),'1137',t=.55); d((WU1-TR,T,1330),(WU0+TR,T,1330),'1135',t=.3); d((WU0+TR,T,1330),(T,T,1330),'(1068)',t=.7,calc=True)
-    d((WU0-60,T,WH0),(WU0-60,T,WH1),'1410 / 1430',t=.8)
+    d((WU0-60,T,WH0),(WU0-60,T,WH1),'1430',t=.8); d(((WU0+WU1)/2,0,WH1),((WU0+WU1)/2,0,H),'(840)',calc=True)
     a,b,c,e=SL; d((UE,T,e+45),(b,T,e+45),'163',fs=17); d((a+30,T,TOP),(a+30,T,c),'595',t=.45); d((a,T,e),(b,T,e),'170 × 88',lab=(415,962))
     a,b,c,e=SR; d((WU0+TR,T,e+45),(b,T,e+45),'225',fs=17); d((a+60,T,TOP),(a+60,T,c),'597',t=.45); d((a,T,e),(b,T,e),'172 × 86',lab=(1090,935))
     d((WU1,0,1720),(WU1-TR,0,1720),'13',lab=(535,850))
-    d((1350,T,TOP),(1350,T,WH0),'ambang ?',lab=(1010,1335))
+    d((1350,T,TOP),(1350,T,WH0),'100',lab=(1010,1335))
     return v
 def dimB():
     v=viewB(); d=D3(v); u=DU
@@ -320,7 +320,7 @@ def dimB():
     d((0,KW1,1900),(0,WR,1900),'1114',lab=(1170,905))
     d((T,T,1020),(T,WE,1020),'3207',t=.88)
     d((u,DW,(TOP+SB)/2),(u,WE,(TOP+SB)/2),'2623',t=.42,gap=-7)
-    d((T,2100,TOP),(u,2100,TOP),'595 / 591',lab=(745,1140))
+    d((T,2100,TOP),(u,2100,TOP),'591',lab=(745,1140))
     d((330,HW1,TOP+4),(330,WE,TOP),'1698',t=.72)
     d((HU0,HW0,TOP+8),(HU0,HW1,TOP+8),'440 × 760',lab=(330,1148)); d((HU1,960,TOP),(u,960,TOP),'87',lab=(285,1330))
     d((u,2300,SB),(u,2300,TOP),'86 / 84 / 85',lab=(800,1335))
@@ -343,7 +343,7 @@ def dimPlan():
     d((3180,T),(3180,DW),'590'); d((2900,T),(2900,DW),'585'); d((2600,T),(2600,DW),'583')
     d((850,DW),(850,WE),'2623',ext=[((DU,WE),(880,WE))]); d((740,HW1),(740,WE),'1698',ext=[((HU1,HW1),(770,HW1))]); d((740,HW0),(740,HW1),'760',ext=[((HU1,HW0),(770,HW0))]); d((740,DW),(740,HW0),'(165)',calc=True)
     d((HU1,HW1+90),(HU0,HW1+90),'440',ext=[((HU0,HW1),(HU0,HW1+110)),((HU1,HW1),(HU1,HW1+110))]); d((DU,HW1+90),(HU1,HW1+90),'87',fs=17)
-    d((T,1850),(DU,1850),'595'); d((T,2250),(DU,2250),'591')
+    d((T,2250),(DU,2250),'591')
     x=-215; d((x,T),(x,WE),'3207',t=.35,ext=[((-150,T),(x-30,T)),((0,WE),(x-30,WE))]); d((x,WE),(x,WR),'1135',ext=[((-150,WR),(x-30,WR))])
     d((-60,0),(-60,KW0),'1740',gap=5) ; d((60,KW0),(60,KW1),'1450',side=-1); 
     d((-320,0),(-320,WR),'4362',ext=[((-150,0),(-350,0)),((-215,WR),(-350,WR))]); 
@@ -379,7 +379,7 @@ def jubin(e,a0,a1,h0,h1):
 def elevA():
     e=Elev(lambda u:4300-u,20); d=D2(e)
     e.line((4250,H),(0,H),(0,0),(4250,0),cls='m'); jubin(e,WU1-TR,UE,TOP,TILE); jubin(e,T,WU0+TR,TOP,TILE); jubin(e,WU0,WU1,TOP,WH0)
-    e.R(WU0,WU1,WH0,WH1,fill='#eee'); m=(WU0+WU1)/2; e.line((m,WH0),(m,WH1),cls='n'); e.line((WU0,2015),(WU1,2015),cls='n')
+    e.R(WU0,WU1,WH0,WH1,fill='#eee'); m=(WU0+WU1)/2; e.line((m,WH0),(m,WH1),cls='n'); e.line((WU0,WH1-330),(WU1,WH1-330),cls='n')
     for a,b in ((WU1-TR,WU1),(WU0,WU0+TR)): e.R(a,b,WH0,TILE,fill='#fff',cls='n')
     for q in (SL,SR): e.R(*q,fill='#ccc',cls='n')
     e.R(DU0,DU1,0,DH,fill='#eee')
@@ -391,7 +391,7 @@ def elevA():
     d((2300,SB),(2300,TOP),'86',lab=(2400,680)); d((1900,0),(1900,PL),'75',lab=(1700,220))
     d((3290,TOP),(3290,H),'2370',t=.7); d((2500,TOP),(2500,TILE),'893',t=.66)
     d((UE,1900),(WU1,1900),'1125',t=.6); d((WU1,1900),(WU0,1900),'1160',t=.3); d((UE,1250),(WU1-TR,1250),'1137',t=.45); d((WU1-TR,1250),(WU0+TR,1250),'1135',t=.3); d((WU0+TR,1250),(T,1250),'(1068)',calc=True,t=.7)
-    d((950,WH0),(950,WH1),'1410 / 1430',t=.75)
+    d((950,WH0),(950,WH1),'1430',t=.75); d(((WU0+WU1)/2,WH1),((WU0+WU1)/2,H),'(840)',calc=True); d((1500,TOP),(1500,WH0),'100',lab=(1500,690))
     a,b,c,f=SL; d((UE,f+40),(b,f+40),'163',fs=17); d((a+30,TOP),(a+30,c),'595',t=.8); d((a,f),(b,f),'170 × 88',lab=(2790,1830))
     a,b,c,f=SR; d((WU0+TR,f+40),(b,f+40),'225',fs=17); d((a+30,TOP),(a+30,c),'597',t=.8); d((a,f),(b,f),'172 × 86',lab=(480,1840))
     d((UE,920),(SK[1],920),'1360',t=.75); d((SK[1],920),(SK[0],920),'710',t=.3); d((SK[0],920),(DU,920),'675')
@@ -432,18 +432,17 @@ def nota():
     ok,bad='<span class="ok">Padan</span>','<span class="bad">Semak</span>'
     return '<div class="pg nt"><div class="row"><div style="flex:1"><h2>Barang (L × D × T)</h2>'+tb(('Barang','L','D','T'),(('Peti sejuk',920,640,1800),('Oven',560,320,280),('Rice cooker',260,380,240),('Dispenser',310,470,490)))+'</div><div><h2>Sisi hujung meja sinki</h2>'+sisi()+'</div></div><h2>Semakan silang ukuran</h2>'+tb(('Semakan','Kiraan','Hasil'),(
       ('Meja sinki: pecahan sinki','1360 + 710 + 675 = 2745',ok),
-      ('Meja sinki: belakang tolak depan','3340 − 2745 = 595 (dalam meja dapur gas 591 / 595)',ok),
+      ('Meja sinki: belakang tolak depan','3340 − 2745 = 595 (dalam meja dapur gas 591)',ok+', beza 4'),
       ('Meja dapur gas: belakang tolak depan','3207 − 2623 = 584 (dalam meja sinki 583–590)',ok),
       ('Tinggi meja sinki','75 + 700 + 86 = 861 (diukur 860 / 862)',ok),
       ('Tingkap sinki: lebar plaster tolak jubin','1160 − 13 − 13 = 1134 (diukur 1135)',ok),
       ('Tepi jubin ke tingkap sinki','1125 + 13 = 1138 (diukur 1137)',ok),
-      ('Tinggi tingkap sinki','Dua bacaan: 1410 dan 1430 (dilukis 1410)',bad+', beza 20'),
-      ('Ambang tingkap sinki dari meja','Ada tanda, tiada nombor (dilukis 75)',bad),
+      ('Atas tingkap sinki ke siling','2370 − 100 − 1430 = 840','Dikira'),
       ('Dinding dapur gas, aras meja','25 jubin + 3207 + 1135 = 4367 (diukur 4362)',ok+', beza 5'),
       ('Dinding dapur gas, aras tingkap','1740 + 1450 + 1114 = 4304 (diukur 4362)',bad+', kurang 58'),
       ('Tinggi meja dapur gas','101 + 705/707 + 84–86 = 890–894 (meja sinki 860)',bad+', lebih 30–34'),
       ('Soket belakang peti sejuk','160 dari dinding kanan; 1090 dilukis dari lantai',bad+', aras rujukan 1090 tak jelas'),
-    ))+'<h2>Belum ada ukuran (dilukis ikut anggaran foto)</h2><div style="width:100%">Ambang dan dalam lekuk tingkap sinki; pintu; soket kecil di bucu dinding sinki; tinggi atas jubin di dinding dapur gas; dalam lekuk tingkap dapur gas; kedudukan paip buang; tinggi meja dapur gas dari lantai.</div></div>'
+    ))+'<h2>Belum ada ukuran (dilukis ikut anggaran foto)</h2><div style="width:100%">Dalam lekuk tingkap sinki; pintu; soket kecil di bucu dinding sinki; tinggi atas jubin di dinding dapur gas; dalam lekuk tingkap dapur gas; kedudukan paip buang; tinggi meja dapur gas dari lantai.</div></div>'
 if __name__=='__main__':
     html=f'<meta charset=utf-8><style>{CSS}</style>'+page(dimA().o,-60,330,1560,1420,'1. Perspektif: dinding sinki')+page(dimA2().o,-60,330,1560,1130,'2. Perspektif: dinding sinki, atas meja')+page(dimB().o,-60,330,1560,1420,'3. Perspektif: dinding dapur gas')+page(dimPlan().o,0,0,1500,1480,'4. Plan: atas meja')+page(dimPlanB().o,0,0,1500,1480,'5. Plan: bawah meja')+page(elevA().o,0,0,1500,1135,'6. Elevation: dinding sinki')+page(elevB().o,0,0,1500,1135,'7. Elevation: dinding dapur gas')+nota()
     with sync_playwright() as p:
