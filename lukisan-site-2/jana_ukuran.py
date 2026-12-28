@@ -331,8 +331,8 @@ def dimB():
     d((FU+720,WE,560),(FU+720,WR,560),'1135')
     d((850,WR,0),(850,WR,HB),'2380',t=.5,side=-1)
     v.o.append(dsvg(v.scr(v.cam((900,WR-50,HB))),v.scr(v.cam((900,WR-50,HB+80))),'50 × 80',lab=(1330,560)))
-    # soket belakang peti sejuk (tersembunyi): kedudukan perlu disahkan
-    a,b=WR-160-87,WR-160; v.U(0,a,b,1090,1178,fill='none',cls='hd'); d((0,b,1134),(0,WR,1134),'160',lab=(1310,1120)); d((0,a+43,0),(0,a+43,1090),'1090 ?',t=.55)
+    # plug peti sejuk (tersembunyi di belakang peti): 1090 dari lantai, 160 dari dinding tepi
+    a,b=WR-160-87,WR-160; v.U(0,a,b,1090,1178,fill='none',cls='hd'); d((0,b,1134),(0,WR,1134),'160',lab=(1310,1120)); d((0,a+43,0),(0,a+43,1090),'1090',t=.55)
     return v
 def dimPlan():
     v=plan(); d=D2(v)
@@ -348,6 +348,7 @@ def dimPlan():
     d((-60,0),(-60,KW0),'1740',gap=5) ; d((60,KW0),(60,KW1),'1450',side=-1); 
     d((-320,0),(-320,WR),'4362',ext=[((-150,0),(-350,0)),((-215,WR),(-350,WR))]); 
     d((FU,3560),(FU+PETI[1],3560),'640'); d((400,FW),(400,FW+PETI[0]),'920',t=.65)
+    a=WR-160-87; v.R(0,12,a,a+87,fill='#666',cls='n'); d((-60,a+87),(-60,WR),'160',fs=17,gap=4)
     d((2300,WR-50),(2300,WR),'50',lab=(2300,4180))
     return v
 def dimPlanB():
@@ -411,7 +412,7 @@ def elevB():
     d((PKW,450),(WE-LEGK,450),'1403'); d((PKW0,560),(PKW,560),'110',lab=(1430,300)); d((WE-LEGK,300),(WE,300),'108',lab=(2950,220))
     d((950,PL),(950,SB),'705 / 707'); d((2050,0),(2050,PL),'101',lab=(2200,220)); d((2500,SB),(2500,TOP),'86 / 84 / 85',lab=(2500,650))
     d((4060,TOP),(4060,H),'2370',t=.9) if 0 else d((2500,TOP),(2500,H),'2370',t=.85); d((WR+70,0),(WR+70,HB),'2380',t=.4); d((WR-50,HB+80),(WR,HB+80),'50 × 80',lab=(3980,2330))
-    d((a+87,1134),(WR,1134),'160'); d((a+43,0),(a+43,1090),'1090 ?'); d((FW,700),(FW+L,700),'920',t=.35); d((FW+120,0),(FW+120,Q),'1800',t=.6)
+    d((a+87,1134),(WR,1134),'160'); d((a+43,0),(a+43,1090),'1090'); d((FW,700),(FW+L,700),'920',t=.35); d((FW+120,0),(FW+120,Q),'1800',t=.6)
     return e
 def sisi():
     """Sisi hujung meja sinki (dekat pintu)."""
@@ -441,8 +442,8 @@ def nota():
       ('Dinding dapur gas, aras meja','25 jubin + 3207 + 1135 = 4367 (diukur 4362)',ok+', beza 5'),
       ('Dinding dapur gas, aras tingkap','1740 + 1450 + 1114 = 4304 (diukur 4362)',bad+', kurang 58'),
       ('Tinggi meja dapur gas','101 + 705/707 + 84–86 = 890–894 (meja sinki 860)',bad+', lebih 30–34'),
-      ('Soket belakang peti sejuk','160 dari dinding kanan; 1090 dilukis dari lantai',bad+', aras rujukan 1090 tak jelas'),
-    ))+'<h2>Belum ada ukuran (dilukis ikut anggaran foto)</h2><div style="width:100%">Dalam lekuk tingkap sinki; pintu; soket kecil di bucu dinding sinki; tinggi atas jubin di dinding dapur gas; dalam lekuk tingkap dapur gas; kedudukan paip buang; tinggi meja dapur gas dari lantai.</div></div>'
+      ('Plug power peti sejuk','1090 dari lantai, 160 dari dinding tepi (belakang peti)',ok+', disahkan'),
+    ))+'<h2>Belum ada ukuran (dilukis ikut anggaran foto)</h2><div style="width:100%">Dalam lekuk tingkap sinki; saiz plug peti sejuk; pintu; soket kecil di bucu dinding sinki; tinggi atas jubin di dinding dapur gas; dalam lekuk tingkap dapur gas; kedudukan paip buang; tinggi meja dapur gas dari lantai.</div></div>'
 if __name__=='__main__':
     html=f'<meta charset=utf-8><style>{CSS}</style>'+page(dimA().o,-60,330,1560,1420,'1. Perspektif: dinding sinki')+page(dimA2().o,-60,330,1560,1130,'2. Perspektif: dinding sinki, atas meja')+page(dimB().o,-60,330,1560,1420,'3. Perspektif: dinding dapur gas')+page(dimPlan().o,0,0,1500,1480,'4. Plan: atas meja')+page(dimPlanB().o,0,0,1500,1480,'5. Plan: bawah meja')+page(elevA().o,0,0,1500,1135,'6. Elevation: dinding sinki')+page(elevB().o,0,0,1500,1135,'7. Elevation: dinding dapur gas')+nota()
     with sync_playwright() as p:
