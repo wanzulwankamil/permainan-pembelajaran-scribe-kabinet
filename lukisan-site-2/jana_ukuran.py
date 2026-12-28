@@ -21,9 +21,14 @@ KW0,KW1,KH0,KH1=1740,3190,TOP+412,TOP+412+512     # tingkap dapur gas
 WR,HB=4362,2380                           # dinding kanan, bawah kotak 50x80
 SOK=(WR-3291-87,WR-3291,TOP+940,TOP+940+88)       # soket atas jubin
 PETI=(920,640,1800)
+TR=13                                     # jubin dalam lekuk tingkap sinki
+H,TILE=TOP+2370,TOP+893                   # siling, atas jubin
+WU1=UE-1125; WU0=WU1-1160                 # tingkap sinki (plaster)
+WH0=TOP+75; WH1=WH0+1410                  # ambang 75 = ANGGARAN, tinggi tingkap 1410 (bacaan kedua 1430)
+SL=(UE-163-170,UE-163,TOP+595,TOP+595+88) # soket kiri
+SR=(WU0+TR-225-172,WU0+TR-225,TOP+597,TOP+597+86)  # soket kanan
 # --- ANGGARAN (belum diukur) ---
-H,TILE,UL,KD=3170,1760,4380,120
-WU0,WU1,WH0,WH1,WD=1085,2215,935,2345,130
+UL,KD,WD=4380,120,130
 DU0,DU1,DH=3410,4230,2075
 FW=WE+90; FU=70                           # kedudukan peti sejuk
 G='#ededed'; BL='#8a8a8a'
@@ -97,12 +102,12 @@ def dinding_sinki(v):
         v.U(DU1-55,-110,0,0,DH-55,fill='#bbb',cls='n')
         v.poly([(DU0+55,0,DH-55),(DU0+55,-110,DH-55),(DU1-55,-110,DH-55),(DU1-55,0,DH-55)],'#aaa','n'); v.end()
         tingkap_sinki(v)
-    rel(v,'S',WU1-T,UE,TOP,TILE); rel(v,'S',T,WU0+T,TOP,TILE); 
-    v.W(T,WU0+T,WU1-T,TOP,WH0,cls='n'); v.line((1650,T,TOP),(1650,T,WH0)); v.line((WU0+T,T,WH0-9),(WU1-T,T,WH0-9))
-    for a,b in ((WU1-T,UE),(T,WU0+T)): v.line((a,T,TILE),(b,T,TILE),cls='m')
+    rel(v,'S',WU1-TR,UE,TOP,TILE); rel(v,'S',T,WU0+TR,TOP,TILE); 
+    v.W(T,WU0+TR,WU1-TR,TOP,WH0,cls='n'); v.line((1650,T,TOP),(1650,T,WH0)); v.line((WU0+TR,T,WH0-9),(WU1-TR,T,WH0-9))
+    for a,b in ((WU1-TR,UE),(T,WU0+TR)): v.line((a,T,TILE),(b,T,TILE),cls='m')
     v.line((UE,T,TOP),(UE,T,TILE),cls='m')
     # soket dan suis
-    for a,b,h0,h1 in ((3042,3218,1470,1556),(680,852,1442,1530)):
+    for a,b,h0,h1 in (SL,SR):
         v.W(T+8,a,b,h0,h1,fill='#cfcfcf',cls='n'); m=(a+b)/2; v.line((m,T+8,h0),(m,T+8,h1),cls='n')
         v.W(T+8,m+22,m+64,h0+22,h1-22,cls='j'); v.circ((m-43,T+8,(h0+h1)/2),14,1,cls='j')
     v.W(T+8,52,116,1440,1505,cls='n'); v.circ((84,T+8,1472),12,1,cls='j')
@@ -120,12 +125,12 @@ def tingkap_sinki(v):
     for x in (m-45,m+45): v.tube([(x,d+25,1520),(x,d+25,1400)],11)
     # lekuk (reveal): plaster di atas, jubin timbul di bawah
     for u,i in ((a,1),(b,-1)):
-        v.U(u,d,0,TILE,WH1); v.U(u+i*T,d,T,WH0,TILE,cls='n')
+        v.U(u,d,0,TILE,WH1); v.U(u+i*TR,d,T,WH0,TILE,cls='n')
         for r in range(1,11):
-            if r%4: v.line((u+i*T,d,TILE-75*r),(u+i*T,T,TILE-75*r),cls='f')
-            else: v.line((u+i*T,d,TILE-75*r),(u+i*T,T,TILE-75*r))
-        v.poly([(u,0,TILE),(u,d,TILE),(u+i*T,d,TILE),(u+i*T,T,TILE),(u,T,TILE)],'#ddd','n')
-    v.P(WH1,a,b,d,0); v.P(WH0,a+T,b-T,d,T)
+            if r%4: v.line((u+i*TR,d,TILE-75*r),(u+i*TR,T,TILE-75*r),cls='f')
+            else: v.line((u+i*TR,d,TILE-75*r),(u+i*TR,T,TILE-75*r))
+        v.poly([(u,0,TILE),(u,d,TILE),(u+i*TR,d,TILE),(u+i*TR,T,TILE),(u,T,TILE)],'#ddd','n')
+    v.P(WH1,a,b,d,0); v.P(WH0,a+TR,b-TR,d,T)
     v.line((1650,d,WH0),(1650,T,WH0))
 
 def dinding_gas(v):
@@ -223,9 +228,9 @@ def plan(bawah_meja=False):
     m=WR+Q/2; z([(3300,WR-60),(3300,m-30),(3335,m-12),(3265,m+12),(3300,m+30),(3300,WR+Q+60)])
     v.R(WU0,WU1,-Q,0,cls='n'); v.R(WU0,WU1,-WD-20,-WD+25,fill=BL,cls='n')
     m=(KW0+KW1)/2; v.R(-Q,0,KW0,KW1,cls='n'); v.R(-KD-20,-KD+20,KW0,KW1,fill=BL,cls='n'); v.R(-KD-2,-KD+38,m-22,KW1,cls='n'); v.R(-KD-20,-KD+18,KW0,m+22,cls='n')
-    v.poly([(UE,0),(WU1,0),(WU1,-WD+25),(WU1-T,-WD+25),(WU1-T,T),(UE,T)],cls='n')
-    v.poly([(0,0),(WU0,0),(WU0,-WD+25),(WU0+T,-WD+25),(WU0+T,T),(T,T),(T,WE),(0,WE)],cls='n')
-    v.line((WU0+T,T),(WU1-T,T),cls='n')
+    v.poly([(UE,0),(WU1,0),(WU1,-WD+25),(WU1-TR,-WD+25),(WU1-TR,T),(UE,T)],cls='n')
+    v.poly([(0,0),(WU0,0),(WU0,-WD+25),(WU0+TR,-WD+25),(WU0+TR,T),(T,T),(T,WE),(0,WE)],cls='n')
+    v.line((WU0+TR,T),(WU1-TR,T),cls='n')
     v.R(DU0,DU0+55,-Q,0,fill=BL,cls='n'); v.R(DU1-55,DU1,-Q,0,fill=BL,cls='n'); h=DU1-55; L=710
     v.R(h,h+40,0,L); v.line(*[(h-L*math.sin(i*math.pi/36),L*math.cos(i*math.pi/36)) for i in range(19)],cls='c')
     a,b=DU-SET,DW-SET; top=[(T,T),(UE,T),(UE,DW),(DU,DW),(DU,WE),(T,WE)]
@@ -295,6 +300,17 @@ def dimA():
     d((UE-LEG,y+45,0),(DU-SET,y+45,0),'2668',t=.32)
     d((1900,y-SET,0),(1900,y-SET,PL),'75',lab=(700,1700)); d((UE-LEG-12,y-SET,0),(UE-LEG-12,y,0),'33',lab=(215,1705))
     return v
+def dimA2():
+    v=viewA(); d=D3(v); x=UE-40
+    d((x,0,TOP),(x,0,H),'2370',t=.72); d((2560,T,TOP),(2560,T,TILE),'893',t=.42)
+    d((UE,0,2010),(WU1,0,2010),'1125',t=.6); d((WU1,0,2010),(WU0,0,2010),'1160')
+    d((UE,T,1330),(WU1-TR,T,1330),'1137',t=.55); d((WU1-TR,T,1330),(WU0+TR,T,1330),'1135',t=.3); d((WU0+TR,T,1330),(T,T,1330),'(1068)',t=.7,calc=True)
+    d((WU0-60,T,WH0),(WU0-60,T,WH1),'1410 / 1430',t=.8)
+    a,b,c,e=SL; d((UE,T,e+45),(b,T,e+45),'163',fs=17); d((a+30,T,TOP),(a+30,T,c),'595',t=.45); d((a,T,e),(b,T,e),'170 × 88',lab=(415,962))
+    a,b,c,e=SR; d((WU0+TR,T,e+45),(b,T,e+45),'225',fs=17); d((a+60,T,TOP),(a+60,T,c),'597',t=.45); d((a,T,e),(b,T,e),'172 × 86',lab=(1090,935))
+    d((WU1,0,1720),(WU1-TR,0,1720),'13',lab=(535,850))
+    d((1350,T,TOP),(1350,T,WH0),'ambang ?',lab=(1010,1335))
+    return v
 def dimB():
     v=viewB(); d=D3(v); u=DU
     d((0,0,2700),(0,WR,2700),'4362'); d((0,SOK[1],2130),(0,WR,2130),'3291')
@@ -304,7 +320,7 @@ def dimB():
     d((0,KW1,1900),(0,WR,1900),'1114',lab=(1170,905))
     d((T,T,1020),(T,WE,1020),'3207',t=.88)
     d((u,DW,(TOP+SB)/2),(u,WE,(TOP+SB)/2),'2623',t=.42,gap=-7)
-    d((T,2100,TOP),(u,2100,TOP),'595 / 591 / 598',lab=(745,1140))
+    d((T,2100,TOP),(u,2100,TOP),'595 / 591',lab=(745,1140))
     d((330,HW1,TOP+4),(330,WE,TOP),'1698',t=.72)
     d((HU0,HW0,TOP+8),(HU0,HW1,TOP+8),'440 × 760',lab=(330,1148)); d((HU1,960,TOP),(u,960,TOP),'87',lab=(285,1330))
     d((u,2300,SB),(u,2300,TOP),'86 / 84 / 85',lab=(800,1335))
@@ -321,13 +337,13 @@ def dimB():
 def dimPlan():
     v=plan(); d=D2(v)
     d((UE,850),(DU,850),'2745',ext=[((UE,DW),(UE,880)),]); d((UE,740),(SK[1],740),'1360',ext=[((SK[1],SK[3]),(SK[1],770))]); d((SK[1],740),(SK[0],740),'710',ext=[((SK[0],SK[3]),(SK[0],770))]); d((SK[0],740),(DU,740),'675')
-    d((UE,-215),(T,-215),'3340',ext=[((UE,-150),(UE,-245)),((T,-150),(T,-245))])
+    d((UE,-320),(T,-320),'3340',ext=[((UE,-150),(UE,-350)),((T,-150),(T,-350))]); d((UE,-215),(WU1,-215),'1125'); d((WU1,-215),(WU0,-215),'1160',ext=[((WU1,-150),(WU1,-245)),((WU0,-150),(WU0,-245))]); d((WU1-TR,-55),(WU0+TR,-55),'1135',t=.3,gap=4); d((UE,60),(WU1-TR,60),'1137',t=.3,side=-1); d((WU0+TR,60),(T,60),'(1068)',calc=True,side=-1)
     d((AL1,200),(SK[1],200),'240'); d((SK[0],200),(AL0,200),'210')
     d((1480,SK[2]),(1480,SK[3]),'400'); d((1800,SK[3]),(1800,DW),'105',lab=(1800,985)) 
     d((3180,T),(3180,DW),'590'); d((2900,T),(2900,DW),'585'); d((2600,T),(2600,DW),'583')
     d((850,DW),(850,WE),'2623',ext=[((DU,WE),(880,WE))]); d((740,HW1),(740,WE),'1698',ext=[((HU1,HW1),(770,HW1))]); d((740,HW0),(740,HW1),'760',ext=[((HU1,HW0),(770,HW0))]); d((740,DW),(740,HW0),'(165)',calc=True)
     d((HU1,HW1+90),(HU0,HW1+90),'440',ext=[((HU0,HW1),(HU0,HW1+110)),((HU1,HW1),(HU1,HW1+110))]); d((DU,HW1+90),(HU1,HW1+90),'87',fs=17)
-    d((T,1850),(DU,1850),'595'); d((T,2250),(DU,2250),'591'); d((T,2900),(DU,2900),'598')
+    d((T,1850),(DU,1850),'595'); d((T,2250),(DU,2250),'591')
     x=-215; d((x,T),(x,WE),'3207',t=.35,ext=[((-150,T),(x-30,T)),((0,WE),(x-30,WE))]); d((x,WE),(x,WR),'1135',ext=[((-150,WR),(x-30,WR))])
     d((-60,0),(-60,KW0),'1740',gap=5) ; d((60,KW0),(60,KW1),'1450',side=-1); 
     d((-320,0),(-320,WR),'4362',ext=[((-150,0),(-350,0)),((-215,WR),(-350,WR))]); 
@@ -349,7 +365,7 @@ def dimPlanB():
 
 class Elev:
     """Elevation mendatar mengikut skala yang sama untuk kedua-dua dinding."""
-    K=1500/4700; HT=2560
+    K=1500/4700; HT=3330
     def __init__(s,f,oy): s.o=[]; s.f=f; s.oy=oy
     def q(s,ps): return ' '.join('%.1f,%.1f'%(s.f(a)*s.K,s.oy+(s.HT-h)*s.K) for a,h in ps)
     def R(s,a,b,h0,h1,fill='#fff',cls='m'): s.o.append(f'<polygon points="{s.q([(a,h0),(b,h0),(b,h1),(a,h1)])}" fill="{fill}" class="{cls}"/>')
@@ -362,8 +378,10 @@ def jubin(e,a0,a1,h0,h1):
         if h0<h<h1: e.line((a0,h),(a1,h),cls='g')
 def elevA():
     e=Elev(lambda u:4300-u,20); d=D2(e)
-    e.line((0,2500),(0,0),(4250,0),cls='m'); jubin(e,WU1,UE,TOP,TILE); jubin(e,T,WU0,TOP,TILE); jubin(e,WU0,WU1,TOP,WH0)
+    e.line((4250,H),(0,H),(0,0),(4250,0),cls='m'); jubin(e,WU1-TR,UE,TOP,TILE); jubin(e,T,WU0+TR,TOP,TILE); jubin(e,WU0,WU1,TOP,WH0)
     e.R(WU0,WU1,WH0,WH1,fill='#eee'); m=(WU0+WU1)/2; e.line((m,WH0),(m,WH1),cls='n'); e.line((WU0,2015),(WU1,2015),cls='n')
+    for a,b in ((WU1-TR,WU1),(WU0,WU0+TR)): e.R(a,b,WH0,TILE,fill='#fff',cls='n')
+    for q in (SL,SR): e.R(*q,fill='#ccc',cls='n')
     e.R(DU0,DU1,0,DH,fill='#eee')
     e.R(PSU,UE-LEG,PL,SB,fill=G,cls='n'); e.R(DU,PSU0,PL,SB,fill=G,cls='n'); e.R(SK[0],SK[1],605,SB,fill='#d5d5d5',cls='n')
     e.R(DU-SET,UE-LEG,0,PL); e.R(PSU0,PSU,PL,SB); e.R(UE-LEG,UE,0,SB); e.R(DU,UE,SB,TOP); e.R(T,DU,0,TOP,fill='#bdbdbd')
@@ -371,11 +389,16 @@ def elevA():
     d((UE+160,0),(UE+160,TOP),'860'); d((UE-LEG,480),(PSU,480),'2165',t=.3); d((2700,PL),(2700,SB),'700',t=.35); d((800,PL),(800,SB),'700')
     d((UE,300),(UE-LEG,300),'107',lab=(3680,-60)); d((PSU,300),(PSU0,300),'108',lab=(1240,220)); d((UE-LEG,140),(DU-SET,140),'2668',t=.42)
     d((2300,SB),(2300,TOP),'86',lab=(2400,680)); d((1900,0),(1900,PL),'75',lab=(1700,220))
+    d((3290,TOP),(3290,H),'2370',t=.7); d((2500,TOP),(2500,TILE),'893',t=.66)
+    d((UE,1900),(WU1,1900),'1125',t=.6); d((WU1,1900),(WU0,1900),'1160',t=.3); d((UE,1250),(WU1-TR,1250),'1137',t=.45); d((WU1-TR,1250),(WU0+TR,1250),'1135',t=.3); d((WU0+TR,1250),(T,1250),'(1068)',calc=True,t=.7)
+    d((950,WH0),(950,WH1),'1410 / 1430',t=.75)
+    a,b,c,f=SL; d((UE,f+40),(b,f+40),'163',fs=17); d((a+30,TOP),(a+30,c),'595',t=.8); d((a,f),(b,f),'170 × 88',lab=(2790,1830))
+    a,b,c,f=SR; d((WU0+TR,f+40),(b,f+40),'225',fs=17); d((a+30,TOP),(a+30,c),'597',t=.8); d((a,f),(b,f),'172 × 86',lab=(480,1840))
     d((UE,920),(SK[1],920),'1360',t=.75); d((SK[1],920),(SK[0],920),'710',t=.3); d((SK[0],920),(DU,920),'675')
     return e
 def elevB():
-    e=Elev(lambda w:w+170,1000); d=D2(e)
-    e.line((0,2500),(0,0),(WR,0),(WR,2500),cls='m'); jubin(e,T,KW0,TOP,TILE); jubin(e,KW0,WE,TOP,KH0)
+    e=Elev(lambda w:w+170,20); d=D2(e)
+    e.R(0,WR,0,H); jubin(e,T,KW0,TOP,TILE); jubin(e,KW0,WE,TOP,KH0)
     e.R(KW0,KW1,KH0,KH1,fill='#eee'); m=(KW0+KW1)/2; e.line((m,KH0),(m,KH1),cls='n'); e.R(*SOK,fill='#ccc',cls='n'); e.R(WR-50,WR,HB,HB+80,fill='#ccc')
     b=TOP-85-706-101  # aras lantai jika dijumlah 101+706+85: lihat nota semakan
     e.R(DW,PKW0,PL,SB,fill=G,cls='n'); e.R(PKW,WE-LEGK,PL,SB,fill=G,cls='n'); e.R(DW-SET,WE-LEGK,0,PL); e.R(PKW0,PKW,PL,SB); e.R(WE-LEGK,WE,0,SB); e.R(DW,WE,SB,TOP); e.R(T,DW,0,TOP,fill='#bdbdbd')
@@ -387,7 +410,7 @@ def elevB():
     d((HW0,950),(HW1,950),'760',ext=[((HW0,TOP),(HW0,975)),((HW1,TOP),(HW1,975))]); d((HW1,950),(WE,950),'1698',t=.7)
     d((PKW,450),(WE-LEGK,450),'1403'); d((PKW0,560),(PKW,560),'110',lab=(1430,300)); d((WE-LEGK,300),(WE,300),'108',lab=(2950,220))
     d((950,PL),(950,SB),'705 / 707'); d((2050,0),(2050,PL),'101',lab=(2200,220)); d((2500,SB),(2500,TOP),'86 / 84 / 85',lab=(2500,650))
-    d((WR+70,0),(WR+70,HB),'2380',t=.4); d((WR-50,HB+80),(WR,HB+80),'50 × 80',lab=(3980,2330))
+    d((4060,TOP),(4060,H),'2370',t=.9) if 0 else d((2500,TOP),(2500,H),'2370',t=.85); d((WR+70,0),(WR+70,HB),'2380',t=.4); d((WR-50,HB+80),(WR,HB+80),'50 × 80',lab=(3980,2330))
     d((a+87,1134),(WR,1134),'160'); d((a+43,0),(a+43,1090),'1090 ?'); d((FW,700),(FW+L,700),'920',t=.35); d((FW+120,0),(FW+120,Q),'1800',t=.6)
     return e
 def sisi():
@@ -409,16 +432,20 @@ def nota():
     ok,bad='<span class="ok">Padan</span>','<span class="bad">Semak</span>'
     return '<div class="pg nt"><div class="row"><div style="flex:1"><h2>Barang (L × D × T)</h2>'+tb(('Barang','L','D','T'),(('Peti sejuk',920,640,1800),('Oven',560,320,280),('Rice cooker',260,380,240),('Dispenser',310,470,490)))+'</div><div><h2>Sisi hujung meja sinki</h2>'+sisi()+'</div></div><h2>Semakan silang ukuran</h2>'+tb(('Semakan','Kiraan','Hasil'),(
       ('Meja sinki: pecahan sinki','1360 + 710 + 675 = 2745',ok),
-      ('Meja sinki: belakang tolak depan','3340 − 2745 = 595 (dalam meja dapur gas 591–598)',ok),
+      ('Meja sinki: belakang tolak depan','3340 − 2745 = 595 (dalam meja dapur gas 591 / 595)',ok),
       ('Meja dapur gas: belakang tolak depan','3207 − 2623 = 584 (dalam meja sinki 583–590)',ok),
       ('Tinggi meja sinki','75 + 700 + 86 = 861 (diukur 860 / 862)',ok),
+      ('Tingkap sinki: lebar plaster tolak jubin','1160 − 13 − 13 = 1134 (diukur 1135)',ok),
+      ('Tepi jubin ke tingkap sinki','1125 + 13 = 1138 (diukur 1137)',ok),
+      ('Tinggi tingkap sinki','Dua bacaan: 1410 dan 1430 (dilukis 1410)',bad+', beza 20'),
+      ('Ambang tingkap sinki dari meja','Ada tanda, tiada nombor (dilukis 75)',bad),
       ('Dinding dapur gas, aras meja','25 jubin + 3207 + 1135 = 4367 (diukur 4362)',ok+', beza 5'),
       ('Dinding dapur gas, aras tingkap','1740 + 1450 + 1114 = 4304 (diukur 4362)',bad+', kurang 58'),
       ('Tinggi meja dapur gas','101 + 705/707 + 84–86 = 890–894 (meja sinki 860)',bad+', lebih 30–34'),
       ('Soket belakang peti sejuk','160 dari dinding kanan; 1090 dilukis dari lantai',bad+', aras rujukan 1090 tak jelas'),
-    ))+'<h2>Belum ada ukuran (dilukis ikut anggaran foto)</h2><div style="width:100%">Tinggi siling; tingkap sinki (lebar, tinggi, ambang, dalam lekuk); pintu; soket di dinding sinki; tinggi atas jubin; dalam lekuk tingkap dapur gas; kedudukan paip buang; tinggi meja dapur gas dari lantai.</div></div>'
+    ))+'<h2>Belum ada ukuran (dilukis ikut anggaran foto)</h2><div style="width:100%">Ambang dan dalam lekuk tingkap sinki; pintu; soket kecil di bucu dinding sinki; tinggi atas jubin di dinding dapur gas; dalam lekuk tingkap dapur gas; kedudukan paip buang; tinggi meja dapur gas dari lantai.</div></div>'
 if __name__=='__main__':
-    html=f'<meta charset=utf-8><style>{CSS}</style>'+page(dimA().o,-60,330,1560,1420,'1. Perspektif: dinding sinki')+page(dimB().o,-60,330,1560,1420,'2. Perspektif: dinding dapur gas')+page(dimPlan().o,0,0,1500,1480,'3. Plan: atas meja')+page(dimPlanB().o,0,0,1500,1480,'4. Plan: bawah meja')+page(elevA().o+elevB().o,0,0,1500,1880,'5. Elevation: dinding sinki (atas), dinding dapur gas (bawah)')+nota()
+    html=f'<meta charset=utf-8><style>{CSS}</style>'+page(dimA().o,-60,330,1560,1420,'1. Perspektif: dinding sinki')+page(dimA2().o,-60,330,1560,1130,'2. Perspektif: dinding sinki, atas meja')+page(dimB().o,-60,330,1560,1420,'3. Perspektif: dinding dapur gas')+page(dimPlan().o,0,0,1500,1480,'4. Plan: atas meja')+page(dimPlanB().o,0,0,1500,1480,'5. Plan: bawah meja')+page(elevA().o,0,0,1500,1135,'6. Elevation: dinding sinki')+page(elevB().o,0,0,1500,1135,'7. Elevation: dinding dapur gas')+nota()
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None); g=b.new_page(viewport=dict(width=794,height=1123)); g.set_content(html)
         g.pdf(path=f'{OUT}/dapur-2-dengan-ukuran.pdf',prefer_css_page_size=True,print_background=True); b.close()
