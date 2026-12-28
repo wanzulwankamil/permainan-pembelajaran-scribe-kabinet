@@ -6,7 +6,7 @@ WB,WT,WDp=1580,2380,363          # bawah/atas wall cabinet, muka depan dari plas
 BF,BH0,BH1=568,80,750            # muka depan base dari plaster, bawah/atas pintu
 # --- modul: (kod, mula, tamat) ---
 SB_=[('B1',2655,3255),('B2',2055,2655),('B3',1105,2055),('B4',618,983)]
-HB_=[('B5',705,1605),('B6',1747,2197),('B7',2197,2647),('B8',2647,3097)]
+HB_=[('B5',705,1155),('B6',1155,1605),('B7',1747,2197),('B8',2197,2647),('B9',2647,3097)]   # B6 = tong gas bawah dapur gas
 SW_=[('W3',375,1065)]
 TW=(2250,3360); C2=(2268,2974); C1=(2992,3342); TWd=425; SHF=1190   # menara alat T3 atas meja, rak oven
 LC=(130,200,340)                     # satu pembahagian laci untuk semua
@@ -50,11 +50,11 @@ def base_sinki(v):
 def base_gas(v):
     v.U(BF-2,568,WE-LEGK,PL,SB-8,fill='#4a4036',cls='n')
     v.U(BF,568,705,BH0,SB-6,fill=OAK2,cls='n'); v.U(BF,1605,1747,BH0,SB-6,fill=OAK2,cls='n'); v.U(BF,3097,3124,BH0,SB-6,fill=OAK2,cls='n')
-    laci(v,'K',705,1605,LC)
-    pan(v,'K',BF,1747,2197,BH0,BH1)
-    v.U(BF,1755,2189,95,155,fill=BLK,cls='x')
-    for i in range(1,12): v.line((BF,1755+i*36,97),(BF,1755+i*36,153),cls='j')
-    laci(v,'K',2197,2647,LC); laci(v,'K',2647,3097,LC)
+    laci(v,'K',705,1155,LC)
+    pan(v,'K',BF,1155,1605,BH0,BH1)
+    v.U(BF,1163,1597,95,155,fill=BLK,cls='x')
+    for i in range(1,12): v.line((BF,1163+i*36,97),(BF,1163+i*36,153),cls='j')
+    laci(v,'K',1747,2197,LC); laci(v,'K',2197,2647,LC); laci(v,'K',2647,3097,LC)
 def wall_sinki(v):
     for k,a,b in SW_:
         box(v,a,b,T,WDp,WB,WT,WHT,WHT2); m=(a+b)/2
@@ -150,27 +150,28 @@ def kA():
      ('','RUANG PENYEDIAAN UTAMA','Antara sinki dan dapur gas, kosong sepenuhnya. Basuh, potong, masuk kuali.',(900,400,TOP+15)),
      ('B4','Korner bawah','Multi cooker, periuk kenduri, besen.',(800,BF,520)),
      ('B3','Sinki + tong sampah','Sisa potong terus buang, selangkah sahaja.',(1330,BF,330)),
-     ('','Garisan laci selari','Semua laci 130 / 200 / 340. Garis hitam sambung satu dapur.',(BF,1100,420))])
+     ('','Garisan laci selari','Semua unit laci 130 / 200 / 340, jadi garis hitam sama aras.',(BF,1100,420))])
     tag(v,(720,WDp,1700),'W3'); tag(v,(WDp,540,1700),'W4'); tag(v,(2805,TWd,1960),'T3')
     for k,a,b in SB_: tag(v,(m(a,b),BF,685 if k in('B1','B2') else 640),k)
     return v
 def kB():
     v=propB(); m=lambda a,b:(a+b)/2
     komen(v,'L',412,[
-     ('W5','Hood 900','Tengah hood, dapur gas dan laci periuk satu garisan. Soket tersorok dalam kabinet.',(WDp,1250,2150)),
+     ('W5','Hood 900','Lebar sama dengan B5 + B6. Tengah hood satu garisan dengan dapur gas. Soket tersorok dalam kabinet.',(WDp,1250,2150)),
      ('W4','Korner atas','Barang ringan yang jarang guna.',(WDp,500,2000)),
      ('','RUANG PENYEDIAAN UTAMA','Bucu kosong. Tiada alat elektrik di sini lagi.',(700,330,TOP+15)),
-     ('B5','Laci periuk','Kuali di tengah, periuk di bawah. Muka atas palsu sebab badan dapur gas.',(BF,900,560)),
-     ('B6','Tong gas','Pintu rata macam yang lain. Gril hitam di bawah saja, celah atas pintu jadi angin atas.',(BF,1972,130))])
+     ('B5','Laci periuk harian','Muka atas palsu sebab badan dapur gas.',(BF,900,560)),
+     ('B6','Tong gas','Bawah dapur gas, tempat sama macam sekarang. Hos pendek. Gril angin di bawah, celah di atas. Kepala gas terus nampak bila buka pintu.',(BF,1380,300))])
     komen(v,'R',412,[
      ('W6 W7','Atas tingkap','Tupperware dan makanan kering. Semua ringan.',(WDp,2900,2200)),
      ('T1','Rumah peti sejuk','Panel oak sama dengan menara alat. Dua hujung dapur nampak seimbang.',(TF,3900,2150)),
      ('T2','Slim 150','Penyapu dan dulang. Pintu tekan-buka tanpa handle, nampak macam panel sahaja.',(TF,4277,1500)),
      ('','Meja hidang 1.7 m','Letak barang dari peti, hidang lauk, guna blender. Dekat meja makan.',(330,2620,TOP+8)),
-     ('B7','Laci rempah','Rempah, tin, minyak berdiri. Sebelah dapur gas.',(BF,2422,540)),
-     ('B8','Laci blender','Blender dan food processor di bawah, dekat soket baru.',(BF,2872,250))])
+     ('B7','Laci rempah','Rempah, tin, minyak berdiri. Sebelah dapur gas.',(BF,1972,560)),
+     ('B8','Laci periuk besar','Periuk besar, mangkuk adunan.',(BF,2422,420)),
+     ('B9','Laci blender','Blender dan food processor di bawah, dekat soket baru.',(BF,2872,250))])
     for k,a,b in HW_: tag(v,(WDp,m(a,b) if k!='W4' else 540,1930 if k in('W6','W7') else 1750),k)
-    for k,a,b in HB_: tag(v,(BF,m(a,b),685 if k!='B6' else 480),k)
+    for k,a,b in HB_: tag(v,(BF,m(a,b),685 if k!='B6' else 560),k)
     tag(v,(TF,m(*T1),2000),'T1'); tag(v,(TF,m(*T2),1900),'T2')
     return v
 
@@ -228,17 +229,18 @@ def eB():
     modul(e,'W5',704,1604,WB+45,WT,((1,'Saluran hood'),(1,'Soket hood di sini'),(1,'Badan hood')),L2); e.R(704,1604,WB,WB+45,fill='#3a3a3a')
     e.R(*SOK,fill='#999',cls='n') if 0 else None
     modul(e,'W6',1608,2408,1800,WT,((1,'Tupperware besar'),(1,'Tupperware harian + penutup')),L2); modul(e,'W7',2408,3208,1800,WT,((1,'Stok tisu, balang kosong'),(1,'Mi, pasta, tepung, bijirin')),L2)
-    modul(e,'B5',705,1605,BH0,BH1,((130,'Muka palsu (badan dapur gas)'),(200,'Kuali leper, penutup'),(340,'Periuk, kuali dalam')),L1)
-    modul(e,'B6',1747,2197,BH0,BH1,((1,'Tong gas|Gril bawah, celah atas'),),L1)
-    modul(e,'B7',2197,2647,BH0,BH1,((130,'Rempah berlabel'),(200,'Tin, balang rendah'),(340,'Minyak, sos, kicap (berdiri)')),L1)
-    modul(e,'B8',2647,3097,BH0,BH1,((130,'Plastik, kerajang'),(200,'Mangkuk adunan'),(340,'Blender, food processor')),L1)
+    modul(e,'B5',705,1155,BH0,BH1,((130,'Muka palsu'),(200,'Kuali leper'),(340,'Periuk harian')),L1)
+    modul(e,'B6',1155,1605,BH0,BH1,((1,'TONG GAS|Terus atas tapak batu|Gril bawah, celah atas'),),'#e3efe9')
+    modul(e,'B7',1747,2197,BH0,BH1,((130,'Rempah berlabel'),(200,'Tin, balang rendah'),(340,'Minyak, sos, kicap (berdiri)')),L1)
+    modul(e,'B8',2197,2647,BH0,BH1,((130,'Senduk, sudip'),(200,'Mangkuk adunan'),(340,'Periuk besar, penutup')),L1)
+    modul(e,'B9',2647,3097,BH0,BH1,((130,'Plastik, kerajang'),(200,'Bekas kecil'),(340,'Blender, food processor')),L1)
     e.R(1605,1747,BH0,SB-6,fill='#cfae80',cls='n'); e.R(HW0,HW1,TOP,TOP+10,fill='#555',cls='n')
     e.R(TP0,TP1,0,WT,fill='#cfae80',cls='n'); modul(e,'T1',*T1,TB,WT,((1,'Kotak barang, polistirena'),(1,'Barang musim, tong ais')),L1)
     alat(e,FRG,FRG+920,20,1800,'Peti sejuk 920 × 640 × 1800'); a=WR-160-87; e.R(a,a+87,1090,1178,fill='none',cls='pg2')
     e.R(*T2,0,WT,fill=L1); 
     x,y=map(float,e.q([(sum(T2)/2,1100)]).split(',')); e.o.append(f'<text class="it" font-size="15" text-anchor="middle" transform="translate({x+5},{y}) rotate(-90)">Penyapu, mop, dulang, papan</text>')
     isi(e,1720,3150,900,1200,'Meja hidang. Tambah 1 soket berkembar di sini untuk blender',fs=17)
-    rantai(d,2440,(30,700)); rantai(d,2440,(704,1604)); rantai(d,2440,(1608,2408,3208)); rantai(d,2440,(3234,T1[0],T1[1],T2[1])); rantai(d,-85,(705,1605,1747,2197,2647,3097)); rantai(d,-85,(T1[0],T1[1],T2[1]))
+    rantai(d,2440,(30,700)); rantai(d,2440,(704,1604)); rantai(d,2440,(1608,2408,3208)); rantai(d,2440,(3234,T1[0],T1[1],T2[1])); rantai(d,-85,(705,1155,1605,1747,2197,2647,3097)); rantai(d,-85,(T1[0],T1[1],T2[1]))
     d((1154,TOP+10),(1154,WB),'720',fs=17,calc=True); d((3110,1800),(3110,WT),'580',fs=17,calc=True); d((3300,1800),(3300,TB),'60',fs=15,calc=True,lab=(3420,1830)) if 0 else None
     for k,a,b in HW_: kod(e,k,a,b,WT)
     for k,a,b in HB_: kod(e,k,a,b,BH1+8)
@@ -252,10 +254,11 @@ def jadual1():
        ('B2','600 × 690 × 540','3 laci','Beras bawah rice cooker, pinggan sebelah sinki.'),
        ('B3','950 × 690 × 540','2 pintu, tiada belakang','Sinki 710 duduk penuh, paip tak ubah. Tong sampah dekat tempat potong.'),
        ('B4','365 bukaan, kotak ke bucu','1 pintu, 1 rak','Bukaan sebenar kecil, jadi untuk barang besar yang jarang guna.'),
-       ('B5','900 × 690 × 540','1 muka palsu, 2 laci','Satu tengah dengan dapur gas dan hood.'),
-       ('B6','450 × 690 × 540','1 pintu, gril bawah, tiada belakang','Tong gas tak lagi bawah api. LPG berat, jadi angin bawah wajib.'),
+       ('B5','450 × 690 × 540','1 muka palsu, 2 laci','Periuk harian betul-betul bawah dapur gas.'),
+       ('B6','450 bukaan, tiada kotak','1 pintu, gril bawah','Tong gas bawah dapur gas. Guna tepi B5 dan tiang batu sahaja, tong duduk terus atas tapak batu.'),
        ('B7','450 × 690 × 540','3 laci','Rempah dan minyak sebelah dapur gas.'),
-       ('B8','450 × 690 × 540','3 laci','Blender disimpan rendah sebab berat. Jag ditanggalkan.'))
+       ('B8','450 × 690 × 540','3 laci','Periuk besar, ganti ruang yang diambil tong gas.'),
+       ('B9','450 × 690 × 540','3 laci','Blender rendah sebab berat. Jag ditanggalkan.'))
     W=(('W3','690 × 800 × 320','2 pintu + rak pengering','Sebelah sinki.'),
        ('W4','670 × 800 × 320','1 pintu + panel bucu','Guna bucu tanpa engsel khas.'),
        ('W5','900 × 755 × 320','2 pintu + hood slim 900','Sorok saluran dan soket hood.'),
@@ -327,9 +330,10 @@ def masalah():
        ('Meja kiri sinki tinggal 245','Pinggan kotor di kiri, bersih terus ke W3 di kanan. Rak pinggan atas meja dibuang.'),
        ('Rak W3 menitis ke ruang potong','Dulang titis boleh tanggal. Lap pinggan basah dulu.'),
        ('Bucu B4 susah capai','Simpan barang jarang guna sahaja. Rak pusing boleh ditambah kemudian.'),
-       ('Tong gas dalam kabinet','Gril bawah, celah atas, tiada belakang. Terbaik kalau tong diletak di luar dengan paip oleh orang gas bertauliah.'),
+       ('Tong gas dekat dengan haba','Pasang kepingan logam di bawah badan dapur gas, ada celah udara. Hos jangan lalu atau sentuh bawah badan dapur. Tukar hos dan kepala ikut tempoh pengeluar.'),
+       ('Gas bocor terkumpul dalam kabinet','LPG berat dan turun ke bawah. Gril bawah mesti terbuka, jangan tutup dengan barang. Tiada soket atau wayar dalam B6. Tutup kepala gas lepas masak. Pengesan gas digalakkan.'),
        ('Atas kabinet berhabuk','Tutup atas dengan panel rata. Loft sampai siling (850) boleh ditambah bila perlu.'))
-    return '<div class="pg nt2"><h1>7. Masalah yang mungkin timbul dan penyelesaian</h1>'+tb(('Masalah','Penyelesaian'),R,(33,67))+'<h2 class="bad">Sahkan sebelum potong</h2><ul><li>Tingkap dapur gas ke dinding: 1172 masih kiraan. &nbsp; Tinggi tong gas dengan kepala kurang dari 670. &nbsp; Badan dapur gas turun tak lebih 130.</li><li>Tinggi bahu orang yang paling kerap memasak. Rak oven patut di bawah paras tu. &nbsp; Saluran hood ke luar atau penapis karbon.</li></ul></div>'
+    return '<div class="pg nt2"><h1>7. Masalah yang mungkin timbul dan penyelesaian</h1>'+tb(('Masalah','Penyelesaian'),R,(33,67))+'<h2 class="bad">Sahkan sebelum potong</h2><ul><li>Tingkap dapur gas ke dinding: 1172 masih kiraan. &nbsp; Tong gas: tinggi dengan kepala kurang dari 640, garis pusat kurang dari 400. Orang gas bertauliah semak pemasangan. &nbsp; Badan dapur gas turun tak lebih 130.</li><li>Tinggi bahu orang yang paling kerap memasak. Rak oven patut di bawah paras tu. &nbsp; Saluran hood ke luar atau penapis karbon.</li></ul></div>'
 CSS+='''@page{size:A4 landscape}.pg{width:297mm;height:209.5mm}.wd{stroke:#b9935e;stroke-width:.6}.led{stroke:#ffd34d;stroke-width:4}.pg2{stroke:#fff;stroke-width:1.6;stroke-dasharray:5 3}
 .tg{fill:#fff;font:bold 17px Arial,"Liberation Sans",sans-serif}.kt{font:bold 20px Arial,"Liberation Sans",sans-serif;fill:#0b3d73}.ki{font:20px Arial,"Liberation Sans",sans-serif;fill:#222}.it{font-family:Arial,"Liberation Sans",sans-serif}.ldr{stroke:#0b5cad;stroke-width:1.4;fill:none}
 .tt{width:285mm}.nt2{justify-content:flex-start;align-items:stretch;padding:8mm 9mm;font:8.6pt/1.35 Arial,"Liberation Sans",sans-serif}.nt2 h1{font-size:13pt;margin:0 0 2mm}.nt2 h2{font-size:10.5pt;margin:0 0 1.2mm}.col2{display:flex;gap:7mm}.col2>div{flex:1}.nt2 table{border-collapse:collapse;width:100%;margin-bottom:3.5mm}.nt2 td,.nt2 th{border:.25mm solid #999;padding:1mm 1.6mm;text-align:left;vertical-align:top}.nt2 th{background:#f3e4cc}.nt2 ul,.nt2 p{font-size:10pt}.bahu{stroke:#d4002a;stroke-width:1.6;stroke-dasharray:7 4}.hl{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}.nt2 ul{margin:0 0 2.5mm;padding-left:4.5mm}'''
