@@ -317,7 +317,7 @@ def dimB():
     d((0,0,1960),(0,KW0,1960),'1740',t=.25); d((T,T,1560),(T,KW0,1560),'1710',t=.3)
     d((0,SOK[0]+43,TOP),(0,SOK[0]+43,SOK[2]),'940',t=.42); d((0,SOK[0],SOK[3]),(0,SOK[1],SOK[3]),'87 × 88',lab=(480,860))
     d((0,KW0,1400),(0,KW1,1400),'1450',t=.3); d((0,2850,KH0),(0,2850,KH1),'512'); d((T,1830,TOP),(T,1830,KH0),'412',side=-1)
-    d((0,KW1,1900),(0,WR,1900),'1114',lab=(1170,905))
+    d((0,KW1,1900),(0,WR,1900),'(1172)',lab=(1170,905),calc=True)
     d((T,T,1020),(T,WE,1020),'3207',t=.88)
     d((u,DW,(TOP+SB)/2),(u,WE,(TOP+SB)/2),'2623',t=.42,gap=-7)
     d((T,2100,TOP),(u,2100,TOP),'591',lab=(745,1140))
@@ -404,7 +404,7 @@ def elevB():
     e.R(DW,PKW0,PL,SB,fill=G,cls='n'); e.R(PKW,WE-LEGK,PL,SB,fill=G,cls='n'); e.R(DW-SET,WE-LEGK,0,PL); e.R(PKW0,PKW,PL,SB); e.R(WE-LEGK,WE,0,SB); e.R(DW,WE,SB,TOP); e.R(T,DW,0,TOP,fill='#bdbdbd')
     e.R(HW0,HW1,TOP,TOP+8,fill='#666',cls='n'); L,P,Q=PETI; e.R(FW,FW+L,0,Q,fill='none',cls='h'); a=WR-160-87; e.R(a,a+87,1090,1178,fill='none',cls='hd')
     d((0,2440),(WR,2440),'4362'); d((SOK[1],2120),(WR,2120),'3291',ext=[((SOK[1],SOK[3]),(SOK[1],2150))]); d((0,1990),(KW0,1990),'1740',t=.3,ext=[((KW0,KH1),(KW0,2020))]); d((T,1640),(KW0,1640),'1710',t=.3)
-    d((KW0,1420),(KW1,1420),'1450',t=.3); d((2900,KH0),(2900,KH1),'512'); d((1860,TOP),(1860,KH0),'412',side=-1); d((KW1,1900),(WR,1900),'1114')
+    d((KW0,1420),(KW1,1420),'1450',t=.3); d((2900,KH0),(2900,KH1),'512'); d((1860,TOP),(1860,KH0),'412',side=-1); d((KW1,1900),(WR,1900),'(1172)',calc=True)
     d((SOK[0]+43,TOP),(SOK[0]+43,SOK[2]),'940',t=.45); d((SOK[0],SOK[3]),(SOK[1],SOK[3]),'87 × 88',lab=(700,2110))
     d((T,1080),(WE,1080),'3207',t=.75); d((DW,-90),(WE,-90),'2623',ext=[((DW,0),(DW,-120)),((WE,0),(WE,-120))]); d((WE,-90),(WR,-90),'1135',ext=[((WR,0),(WR,-120))])
     d((HW0,950),(HW1,950),'760',ext=[((HW0,TOP),(HW0,975)),((HW1,TOP),(HW1,975))]); d((HW1,950),(WE,950),'1698',t=.7)
@@ -439,7 +439,7 @@ def nota():
       ('Tepi jubin ke tingkap sinki','1125 + 13 = 1138 (diukur 1137)',ok),
       ('Atas tingkap sinki ke siling','2370 − 100 − 1430 = 840','Dikira'),
       ('Dinding dapur gas, aras meja','25 jubin + 3207 + 1135 = 4367 (diukur 4362)',ok+', beza 5'),
-      ('Dinding dapur gas, aras tingkap','1740 + 1450 + 1114 = 4304 (diukur 4362)',bad+', kurang 58'),
+      ('Dinding dapur gas, aras tingkap','4362 − 1740 − 1450 = 1172 (diukur 1114, tak dipakai)','<b style="color:#0b5cad">Pakai 1172</b>, sahkan di site'),
       ('Tapak ke tiang tengah, bawah dapur gas','586 − 483 = 103 (diukur 101)',ok),
       ('Tinggi meja dapur gas','75 + 705/707 + 84–86 = 864–868 (meja sinki 860)',ok+', beza 4–8'),
       ('Jubin 25 mm','Hanya di atas meja. Bawah meja terus ke plaster',ok+', disahkan'),
