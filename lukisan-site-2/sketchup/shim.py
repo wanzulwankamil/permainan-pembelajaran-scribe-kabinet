@@ -1,7 +1,7 @@
 """Jalankan kod SketchUp secara tempatan dan simpan geometri sebagai JSON untuk render."""
 import json,math,glob,sys
 HERE=__import__('os').path.dirname(__import__('os').path.abspath(__file__))
-code=open(HERE+'/existing.py').read().split('#---BLOK---')+[open(HERE+'/v5.py').read()]
+code=open(HERE+'/existing.py').read().split('#---BLOK---')+[open(HERE+'/'+(sys.argv[2] if len(sys.argv)>2 else 'v5')+'.py').read()]
 class P3:
     def __init__(s,x,y,z): s.x,s.y,s.z=x,y,z
 class LoopInput:
