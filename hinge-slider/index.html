@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jaguh hinge dan slider</title>
+<meta name="claude:search" content="Game latihan dalam Bahasa Melayu untuk belajar memasang hinge (engsel) pintu dan slider drawer kabinet dengan tepat dan cepat. Pemain menanda, menebuk cup, meletak plate, menyusun langkah, melaras pintu dan mencari punca masalah dalam 14 tahap berjangka masa, serta ujian laju 90 saat. Rupa oren dengan kabinet 3D. Cabinet hardware installation training game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Sofia+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#231a16);--ink:light-dark(#1d1512,#fbf1ea);--soft:light-dark(#62534b,#d2bfb4);--line:light-dark(#d9cdc5,#5a463c);--zone:light-dark(#ffe9dc,#38271f);--or:#ff6b2c;--oink:#1d1512;--red:light-dark(#b3201a,#ff9385);--ok:light-dark(#0d626b,#7fd3da)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.6vw,52px)}h2{font-size:31px}h3{font-size:23px}
+p{margin:0 0 12px;max-width:64ch}
+.band{padding-inline:max(16px,calc((100vw - 1240px)/2 + 24px))}
+button{font:600 17px/1.2 "Sofia Sans",system-ui,sans-serif;min-height:46px;padding:10px 18px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;touch-action:manipulation}
+button.go{background:var(--or);color:var(--oink);border-color:var(--or)}
+.or{background:var(--or);color:var(--oink)}.or button{border-color:var(--oink);color:var(--oink)}.or button.go{background:var(--oink);color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+#hero{padding-block:26px 0;overflow:hidden}
+#hero .txt{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}
+#hero p{margin:8px 0 0;font-weight:500;font-size:18px}
+.btns,.row{display:flex;flex-wrap:wrap;gap:10px}.row{margin-top:14px}
+#room{display:block;width:100%;max-height:62vh;margin-top:6px;overflow:visible}
+#room .tap{cursor:pointer}
+#map{padding-block:32px 48px}#map section{margin-bottom:34px}#map section>p{color:var(--soft);margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.card{display:grid;grid-template-columns:46px 1fr;gap:3px 12px;text-align:left;border:0;background:var(--zone);padding:14px;align-content:start;min-height:124px}
+.card .num{font-size:46px;grid-row:span 4}.card b{font-size:19px;line-height:1.15}.card span{font-weight:400;font-size:15px;color:var(--soft);line-height:1.35}
+.card .num{color:var(--ink)}
+.card:disabled{opacity:1;background:none;box-shadow:inset 0 0 0 1px var(--line)}.card:disabled .num,.card:disabled b{color:var(--soft)}
+.stars{display:inline-flex;gap:3px;color:var(--ink)}.stars svg{width:22px;height:22px}.stars.big svg{width:52px;height:52px}
+.ref{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 28px}
+.ref div{border-top:2px solid var(--ink);padding:10px 0 16px;font-size:15px;color:var(--soft)}.ref b{display:block;font:800 34px/1.1 "Sofia Sans Condensed",sans-serif;color:var(--ink)}
+#bar{padding-block:10px;display:flex;gap:14px;align-items:center}#bar h1{font-size:clamp(21px,3.6vw,30px);flex:1}#bar button{flex:none}
+#clock{font:800 30px/1 "Sofia Sans Condensed",sans-serif;font-variant-numeric:tabular-nums;flex:none}
+#prog{display:flex;gap:6px;padding-block:12px;overflow-x:auto}#prog span{flex:1 0 auto;font-size:14px;font-weight:600;border-top:6px solid var(--line);padding-top:4px;color:var(--soft);white-space:nowrap}
+#prog .done{border-color:var(--ok)}#prog .now{border-color:var(--or);color:var(--ink)}
+#play{display:grid;gap:18px;padding-bottom:56px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){#play.two{grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);align-items:start}}
+#stage svg{display:block;width:100%;border-radius:10px;background:#f4e4d6;max-height:66vh}#stage svg.drag{touch-action:none;cursor:grab}
+@media(max-width:859px){#stage{position:sticky;top:0;z-index:2;background:var(--bg);padding-bottom:8px}#stage svg{max-height:36vh}}
+svg text{font-family:"Sofia Sans",sans-serif;font-weight:700}
+#panel h2{margin-bottom:8px}#panel ul{padding-left:20px;margin:0 0 14px}#panel li{margin-bottom:8px;max-width:62ch}
+.steps{display:grid;gap:8px;margin-top:12px}.steps button,.opts button{text-align:left;font-weight:500;border-color:var(--line)}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opts .yes{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok);opacity:1}.no{border-color:var(--red)!important;box-shadow:inset 0 0 0 2px var(--red);opacity:1}
+.fb{background:var(--zone);padding:13px 16px;border-radius:8px;margin:14px 0}.fb p:last-child{margin:0}.fb:empty{display:none}
+.good{color:var(--ok);font-weight:700}.bad{color:var(--red);font-weight:700}
+.read{display:flex;flex-wrap:wrap;gap:6px 26px;margin:10px 0}.read div{font-size:15px;color:var(--soft)}.read b{display:block;font:800 34px/1 "Sofia Sans Condensed",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.pad button{padding:8px 4px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 8px;align-items:center;border-top:1px solid var(--line);padding:7px 0;font-size:16px;line-height:1.25}.ctl button{min-width:76px;padding:8px 10px;font-size:16px}
+input[type=number]{font:700 22px "Sofia Sans",sans-serif;width:150px;height:50px;padding:4px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+label{display:block;font-weight:600;margin:10px 0 4px}
+#hold{width:100%;min-height:72px;user-select:none;-webkit-user-select:none;touch-action:none}
+.note{font-size:15px;color:var(--soft)}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="home">
+ <header class="or band" id="hero">
+  <div class="txt"><div><h1>Jaguh hinge dan slider</h1><p>Tanda, tebuk, pasang, laras. Mula perlahan sampai betul, lepas itu kejar masa.</p></div>
+  <div class="btns"><button class="go" id="start">Mula</button><button id="sprint1">Ujian laju 90 saat</button></div></div>
+  <svg id="room" viewBox="0 0 1000 470" role="img" aria-label="Kabinet dengan pintu terbuka menunjukkan hinge, dan drawer ditarik keluar menunjukkan slider. Tekan untuk buka atau tutup."></svg>
+ </header>
+ <main id="map" class="band"></main>
+</div>
+<div id="game" hidden>
+ <div class="or"><div id="bar" class="band"><button id="back">Menu</button><h1 id="ttl"></h1><span id="clock" role="timer" aria-label="Masa"></span></div></div>
+ <div id="prog" class="band"></div>
+ <main id="play" class="band"><div id="stage"></div><div id="panel"></div></main>
+</div>
+<script src="data.js"></script>
+<script src="draw.js"></script>
+<script src="game.js"></script>
+</body></html>
