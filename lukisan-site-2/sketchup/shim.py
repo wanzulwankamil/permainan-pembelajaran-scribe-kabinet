@@ -1,7 +1,7 @@
 """Jalankan kod SketchUp secara tempatan dan simpan geometri sebagai JSON untuk render."""
 import json,math,glob,sys
 HERE=__import__('os').path.dirname(__import__('os').path.abspath(__file__))
-code=open(HERE+'/existing.py').read().split('#---BLOK---')+[open(HERE+'/'+(sys.argv[2] if len(sys.argv)>2 else 'v5')+'.py').read()]
+code=open(HERE+'/existing.py').read().split('#---BLOK---')+[open(HERE+'/'+n+'.py').read() for n in (sys.argv[2] if len(sys.argv)>2 else 'v5').split('+')]
 class P3:
     def __init__(s,x,y,z): s.x,s.y,s.z=x,y,z
 class LoopInput:
@@ -85,11 +85,11 @@ def add_text(t,p,leader=None,parent_entities=None):
 E=dict(math=math,mm=mm,model=model,session_state={},Group=Group,Layer=Layer,Scene=Scene,Camera=Camera,GeometryInput=GeometryInput,LoopInput=LoopInput,SUPoint3D=P3,SUVector3D=P3,SUColor=lambda *c:c,set_display_units=lambda *a:0,get_or_create_material=lambda n,*c:mats.setdefault(n,Mat(n,c)),apply_material=lambda g,m:0,place_box=place_box,build_swept_path=sweep,soften_preserve_caps=lambda *a:0,build_lofted_solid=loft,translation=lambda *a:a,validate_model_solids=lambda:[],find_overlapping_groups=lambda:[],add_text=add_text,apply_preset=lambda *a:0,style_preset=lambda *a:0,ShadowInfoKey=KD(),TypedValue=lambda **k:0)
 for c in code: exec(c,dict(E))
 out=[];txt=[]
-def walk(g,o,l,m):
-    o=[a+b for a,b in zip(o,g.tr)]; l=g.l.n if g.l else l; m=g.m or m
-    for G in g.e.geo: out.append(dict(l=l,c=m.c,f=[[[[G.v[i].x+o[0],G.v[i].y+o[1],G.v[i].z+o[2]] for i in lp] for lp in f] for f in G.f]))
+def walk(g,o,l,m,A=()):
+    o=[a+b for a,b in zip(o,g.tr)]; A=A+((g.l.n,) if g.l else ()); l=g.l.n if g.l else l; m=g.m or m
+    for G in g.e.geo: out.append(dict(l=l,A=A,c=m.c,f=[[[[G.v[i].x+o[0],G.v[i].y+o[1],G.v[i].z+o[2]] for i in lp] for lp in f] for f in G.f]))
     for t in g.e.t: txt.append(dict(l=l,t=t.t,c=t.c,p=[a+b for a,b in zip(t.p,o)]))
-    for h in g.e.g: walk(h,o,l,m)
+    for h in g.e.g: walk(h,o,l,m,A)
 for g in model.e.g: walk(g,[0,0,0],'',None)
 v=lambda p:[p.x,p.y,p.z]
 json.dump(dict(o=out,t=txt,s=[dict(n=s.n,h=s.h,p=s.c.p,f=s.c.f,e=v(s.c.e),q=v(s.c.t),u=v(s.c.u)) for s in model.S]),open(sys.argv[1],'w')); print(len(out),len(txt),len(model.S))
