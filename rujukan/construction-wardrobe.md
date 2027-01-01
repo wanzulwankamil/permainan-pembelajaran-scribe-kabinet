@@ -14,6 +14,21 @@ Status: **draf**, belum lengkap.
 | Sebab 10 kaki | Wardrobe tinggi 10 kaki tak nampak sambungan laminate |
 | Lebar satu set | 6 kaki, pecah kepada 2 unit: 3 kaki + 3 kaki |
 | Unit dalam gambar | Satu unit 3 kaki |
+| Lebar satu carcass | ~890mm (diukur) |
+| Kedalaman | ~550mm termasuk panel belakang (diukur) |
+
+Semakan lebar: 890 + 890 + 25 + 25 (panel tepi kiri dan kanan) = 1830mm, sama dengan 6 kaki (1829mm).
+Jadi 6 kaki nampaknya **termasuk** dua panel tepi.
+
+Saiz potong satu kotak (H = tinggi luar kotak, belum tolak laminate/edging):
+
+| Panel | Kuantiti | Saiz |
+|---|---|---|
+| Atas dan bawah 15mm | 2 | 890 x 542 |
+| Sisi 15mm | 2 | 542 x (H - 30) |
+| Belakang 8mm | 1 | 890 x H (kotak atas); kotak bawah lebih pendek, lihat bahagian 2 |
+
+542 = 550 - 8 panel belakang. Lebar dalam kotak = 890 - 30 = 860mm.
 
 ## 2. Nampak dalam gambar
 
@@ -76,12 +91,14 @@ Kiraan: panel 15mm + spacer ~30mm = 45mm, jadi skru perlu lebih pendek daripada 
 
 | Lapisan | Tebal |
 |---|---|
-| Plywood | 15mm |
-| Plywood | 8mm |
+| Jalur plywood di belakang (bukan sekeping penuh) | 15mm |
+| Plywood besar | 8mm |
 | Laminate | 0.8mm |
 | **Jumlah kiraan** | **23.8mm** |
 
 Dicatat di tapak sebagai 24 + 0.8 = ~25mm, tetapi 15 + 8 = 23. Ukur tebal siap sebenar sebelum guna dalam design.
+
+Plywood boleh bersambung, tetapi laminate 10 kaki sekeping menutupnya, jadi sambungan tak nampak.
 
 **Nampak dalam gambar**
 
@@ -91,9 +108,9 @@ Dicatat di tapak sebagai 24 + 0.8 = ~25mm, tetapi 15 + 8 = 23. Ukur tebal siap s
 
 **Belum disahkan**
 
-- [ ] Lapisan 15mm sekeping penuh, atau jalur/kerangka sahaja di belakang papan 8mm?
+- [ ] Lebar jalur 15mm dan jaraknya
+- [ ] Kedalaman panel tepi: sampai muka carcass atau sampai muka pintu?
 - [ ] Lapisan luar terkeluar berapa mm di belakang, dan memang untuk scribe?
-- [ ] Lebar 6 kaki termasuk panel tepi atau tidak? Satu sisi atau dua-dua sisi?
 - [ ] Cara ikat panel tepi ke carcass (skru dari dalam?)
 
 ## 3. Laci
@@ -195,7 +212,6 @@ Tanpa LED, dua keping 15mm = 30mm. Jadi 5mm tambahan itu khusus untuk LED.
 - [ ] Harga: dicatat "600 per kaki". RM600 sekaki lari untuk wardrobe siap (6 kaki = RM3,600), atau harga lain?
 - [ ] Angkutan: "Estima boleh bawa 3 set". Toyota Estima? Kotak siap pasang atau panel leper?
 - [ ] Tinggi kotak atas, tinggi kotak bawah, tinggi keseluruhan
-- [ ] Kedalaman carcass
 - [ ] Tinggi dan kemasukan plinth
 - [ ] Bahan teras pintu 18mm (plywood / MDF / lain)
 - [ ] Carcass: saiz skru; ada gam atau tidak
