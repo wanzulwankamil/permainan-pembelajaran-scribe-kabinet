@@ -18,9 +18,11 @@ Status: **draf**, belum lengkap.
 | Kedalaman | ~550mm termasuk panel belakang (diukur) |
 | Tinggi dalam kotak bawah | ~755mm (diukur) |
 | Tinggi dalam kotak atas | ~1450mm (diukur) |
+| Plinth | ~50mm tinggi |
+| Pintu | 2 setiap carcass |
 | Had tinggi keseluruhan | Boleh custom sampai ~3000mm (10 kaki), harga sama |
 
-Tinggi yang diukur: 785 (kotak bawah) + 30 (spacer) + 1480 (kotak atas) = **2295mm**, belum kira plinth.
+Tinggi yang diukur: 785 (kotak bawah) + 30 (spacer) + 1480 (kotak atas) + 50 (plinth) = **2345mm**.
 
 Semakan lebar: 890 + 890 + 25 + 25 (panel tepi kiri dan kanan) = 1830mm, sama dengan 6 kaki (1829mm).
 Jadi 6 kaki nampaknya **termasuk** dua panel tepi.
@@ -50,12 +52,12 @@ Ikut tinggi yang diukur. Belum tolak laminate/edging. Darab 2 untuk satu set 6 k
 
 Belum termasuk plinth, panel tepi, pintu, rak dan laci.
 
-Anggaran papan 4 x 8 kaki untuk satu set 6 kaki (carcass, panel belakang, papan panel tepi; andaian plinth 100mm):
+Anggaran papan 4 x 8 kaki untuk satu set 6 kaki (carcass, panel belakang, papan panel tepi; plinth 50mm):
 
 | Tinggi siap | 15mm | 8mm |
 |---|---|---|
-| ~2400mm | 4 keping | 3 keping |
-| 3000mm (hanya kotak atas ditinggikan, dalam = 2055mm) | 5 keping | 4 keping |
+| 2345mm | 4 keping | 3 keping |
+| 3000mm (hanya kotak atas ditinggikan, dalam = 2105mm) | 5 keping | 4 keping |
 
 Spacer dan rangka panel tepi dianggap dapat daripada lebihan; semak semula bila lebar jalur diketahui.
 
@@ -164,7 +166,7 @@ Kiraan terbitan:
 
 - Kedalaman dari belakang carcass ke muka depan panel tepi: 550 + 20 = **570mm** (belum kira lebihan scribe di belakang).
 - Pintu duduk di antara dua panel tepi: ruang = 890 + 890 = **1780mm**.
-- Kalau 4 pintu dengan gap 3mm (andaian): (1780 - 5 x 3) / 4 = **441mm** setiap pintu.
+- 2 pintu setiap unit, jadi 4 pintu sebaris. Dengan gap 3mm (andaian): (1780 - 5 x 3) / 4 = **441mm** setiap pintu.
 
 Panel ini berongga, jadi skru dari carcass mesti kena pada jalur kerangka, bukan pada petak kosong.
 
@@ -173,8 +175,19 @@ Panel ini berongga, jadi skru dari carcass mesti kena pada jalur kerangka, bukan
 - [ ] Lebar jalur 15mm (depan, belakang, melintang) dan jaraknya
 - [ ] Hujung yang papan 8mm terkeluar: atas atau bawah?
 - [ ] Alur di hujung jalur depan: untuk wayar LED?
-- [ ] Bilangan pintu satu set dan gap sebenar
+- [ ] Gap pintu sebenar
+- [ ] Kotak bawah: 2 pintu sendiri (8 pintu satu set), atau laci?
 - [ ] Lapisan luar terkeluar berapa mm di belakang, dan memang untuk scribe?
+
+### Plinth
+
+**Disahkan:** tinggi ~50mm.
+
+**Nampak dalam gambar**
+
+- Papan plinth depan dan belakang menanggung carcass sampai ke lantai.
+- Papan tepi lebih pendek dan **tak sentuh lantai**, jadi wardrobe duduk pada dua garisan sahaja.
+- Papan depan masuk ke dalam dari muka carcass dan mukanya putih; papan lain plywood kosong.
 
 ## 3. Laci
 
@@ -274,7 +287,7 @@ Tanpa LED, dua keping 15mm = 30mm. Jadi 5mm tambahan itu khusus untuk LED.
 
 - [ ] Harga: dicatat "600 per kaki". RM600 sekaki lari untuk wardrobe siap (6 kaki = RM3,600), atau harga lain?
 - [ ] Angkutan: "Estima boleh bawa 3 set". Toyota Estima? Kotak siap pasang atau panel leper?
-- [ ] Tinggi dan kemasukan plinth
+- [ ] Plinth: masuk ke dalam berapa mm di depan
 - [ ] Bahan teras pintu 18mm (plywood / MDF / lain)
 - [ ] Carcass: saiz skru; ada gam atau tidak
 - [ ] Cara ikat unit kiri ke kanan; cara ikat ke dinding
