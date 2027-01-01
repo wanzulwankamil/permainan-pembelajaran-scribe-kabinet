@@ -104,11 +104,34 @@ Plywood boleh bersambung, tetapi laminate 10 kaki sekeping menutupnya, jadi samb
 
 - Panel tepi **menerus** melepasi sambungan kotak atas dan bawah, jadi spacer tertutup dari sisi.
 - Di belakang, lapisan luar yang nipis terkeluar lebih daripada lapisan 15mm. Mungkin sengaja untuk scribe ke dinding.
-- Dari depan, ada jalur plywood melintang antara panel tepi dan carcass.
+- **Kerangka 15mm** (gambar rangka): 2 jalur panjang (depan dan belakang) + 5 jalur melintang, termasuk dua di hujung. Jadi ada 4 petak kosong.
+- Jalur panjang **depan** berlaminate putih dan rata dengan tepi papan 8mm. Jalur **belakang** dan jalur melintang plywood kosong.
+- Papan 8mm terkeluar daripada kerangka di **tepi belakang** dan di **satu hujung**.
+- Ada alur kecil melengkung dipotong di hujung jalur depan, mungkin laluan wayar LED.
+
+```
+Panel tepi dari sebelah dalam (bukan ikut skala)
+
+ DEPAN                     BELAKANG
+ +----+----------------+----+--+
+ |    |   melintang    |    |  |
+ | j  +----------------+ j  |  |
+ | a  |    kosong      | a  |  |
+ | l  +----------------+ l  |  |  <- papan 8mm
+ | u  |   melintang    | u  |  |     terkeluar
+ | r  +----------------+ r  |  |
+ |    |    kosong      |    |  |
+ +----+----------------+----+--+
+ (5 jalur melintang semuanya; 2 sahaja dilukis)
+```
+
+Panel ini berongga, jadi skru dari carcass mesti kena pada jalur kerangka, bukan pada petak kosong.
 
 **Belum disahkan**
 
-- [ ] Lebar jalur 15mm dan jaraknya
+- [ ] Lebar jalur 15mm (depan, belakang, melintang) dan jaraknya
+- [ ] Hujung yang papan 8mm terkeluar: atas atau bawah?
+- [ ] Alur di hujung jalur depan: untuk wayar LED?
 - [ ] Kedalaman panel tepi: sampai muka carcass atau sampai muka pintu?
 - [ ] Lapisan luar terkeluar berapa mm di belakang, dan memang untuk scribe?
 - [ ] Cara ikat panel tepi ke carcass (skru dari dalam?)
