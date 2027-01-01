@@ -9,6 +9,7 @@ Status: **draf**, belum lengkap.
 |---|---|
 | Body (carcass) | Plywood 15mm |
 | Pintu | 18mm |
+| Panel belakang | 8mm, sengaja lebih tebal supaya tak pecah bila barang berat macam luggage diletak atau tertolak ke belakang |
 | Laminate | Virgo Chroma, panjang 10 kaki |
 | Sebab 10 kaki | Wardrobe tinggi 10 kaki tak nampak sambungan laminate |
 | Lebar satu set | 6 kaki, pecah kepada 2 unit: 3 kaki + 3 kaki |
@@ -24,7 +25,7 @@ Ukuran bertanda ~ dianggar daripada pembaris dalam gambar. Ukur semula sebelum p
 - Spacer **masuk ke dalam** dari muka depan (~10mm) dan dari belakang (~20mm), jadi ada alur di depan.
 - Alur depan dan tepi depan carcass berwarna **hitam**; bahagian dalam kotak **putih**.
 - Panel atas/bawah kotak **lalu penuh**; panel sisi duduk di antaranya (tepi plywood panel mendatar nampak dari sisi).
-- Panel belakang ialah papan plywood yang ditampal pada belakang carcass, berasingan untuk kotak atas dan bawah.
+- Panel belakang (8mm) ditampal pada belakang carcass, berasingan untuk kotak atas dan bawah.
 - Kotak bawah duduk atas tapak (plinth) yang masuk ke dalam di bahagian depan.
 - Muka luar sisi masih plywood kosong semasa gambar diambil.
 
@@ -57,7 +58,6 @@ Pandangan sisi (bukan ikut skala)
 - [ ] Angkutan: "Estima boleh bawa 3 set". Toyota Estima? Kotak siap pasang atau panel leper?
 - [ ] Tinggi kotak atas, tinggi kotak bawah, tinggi keseluruhan
 - [ ] Kedalaman carcass
-- [ ] Tebal panel belakang
 - [ ] Tinggi dan kemasukan plinth
 - [ ] Bahan teras pintu 18mm (plywood / MDF / lain)
 - [ ] Kemasan sisi: laminate terus pada carcass, atau panel sisi berasingan?
