@@ -46,13 +46,47 @@ Pandangan sisi (bukan ikut skala)
     [     plinth      ]     <- masuk ke dalam di depan
 ```
 
-## 3. Tafsiran (belum disahkan)
+## 3. Laci
+
+**Disahkan (maklumat dari tapak)**
+
+| Bahagian | Spesifikasi |
+|---|---|
+| Kiri, kanan, depan, belakang | Plywood 15mm |
+| Bottom | 2 keping plywood 3mm = 6mm |
+
+**Nampak dalam gambar**
+
+- Panel kiri/kanan **lalu penuh** dari depan ke belakang; panel depan dan belakang duduk di antaranya.
+- Bottom **ditampal dari bawah**, bukan masuk groove, dan menutup sampai bawah panel sisi.
+- Bahagian dalam dan tepi atas laci putih. Muka depan kotak masih plywood kosong.
+- Rel hitam jenis sisi (nampak macam ball bearing), dipasang di bahagian paling bawah panel sisi.
+
+**Kiraan potong** (terbitan daripada cara sambung di atas; B = lebar bukaan, D = panjang laci, T = tinggi kotak)
+
+Andaian: rel ambil 13mm setiap sisi. Semak datasheet rel sebenar dahulu.
+
+| Panel | Kuantiti | Saiz | Contoh B 800, D 500, T 200 |
+|---|---|---|---|
+| Sisi 15mm | 2 | D x (T - 6) | 500 x 194 |
+| Depan/belakang 15mm | 2 | (B - 26 - 30) x (T - 6) | 744 x 194 |
+| Bottom 3mm | 2 | (B - 26) x D | 774 x 500 |
+
+Saiz belum tolak tebal laminate/edging.
+
+**Belum disahkan**
+
+- [ ] Muka laci berasingan dipasang pada depan kotak? Tebal 18mm macam pintu?
+- [ ] Dua keping 3mm digam sesama sendiri? Diikat ke kotak dengan skru, paku atau staple?
+- [ ] Jenama, panjang dan kadar beban rel; soft-close atau tidak
+
+## 4. Tafsiran (belum disahkan)
 
 - Alur hitam 30mm mungkin ruang jari untuk buka pintu tanpa handle.
 - Pecahan atas/bawah mungkin kerana plywood biasa 8 kaki, dan supaya senang diangkut serta ditegakkan.
 - Laminate 10 kaki mungkin untuk panel sisi yang menutup sambungan dua kotak.
 
-## 4. Perlu disahkan
+## 5. Perlu disahkan
 
 - [ ] Harga: dicatat "600 per kaki". RM600 sekaki lari untuk wardrobe siap (6 kaki = RM3,600), atau harga lain?
 - [ ] Angkutan: "Estima boleh bawa 3 set". Toyota Estima? Kotak siap pasang atau panel leper?
@@ -63,3 +97,4 @@ Pandangan sisi (bukan ikut skala)
 - [ ] Kemasan sisi: laminate terus pada carcass, atau panel sisi berasingan?
 - [ ] Cara sambung: skru, paku, gam; cara ikat kotak atas-bawah dan unit kiri-kanan
 - [ ] Jenis engsel dan gap pintu
+- [ ] Cara ikat panel belakang 8mm: skru, paku atau staple, jaraknya, dan gam
