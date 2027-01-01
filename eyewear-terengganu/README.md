@@ -16,3 +16,6 @@ Gagang TRG-05 kiri dan kanan berbeza: teks Jawi tidak boleh dicerminkan.
 
 ## Rev D (arah semasa, menggantikan Rev A dan Rev B)
 Dua model sahaja, dalam `rev-d-png/`: Songket (perempuan, bujur) dan Batu Bersurat (lelaki, segi empat rendah), serta kad motif. Fail CAD untuk Rev D belum dibuat.
+
+## Pakej hadiah Edisi Terengganu
+`pakej-hadiah/`: kotak dengan diorama dalam tudung, kad lawatan bernombor dan helaian kotak. Bilangan 300 unit ialah cadangan.
