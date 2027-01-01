@@ -10,3 +10,6 @@ Lima konsep bingkai: TRG-01 Rebung, TRG-02 Ukir, TRG-03 Bangau, TRG-04 Penyu, TR
 
 Belum dimodelkan: poket engsel, alas hidung, lengkung akhir. Belum ada sampel fizikal atau ujian.
 Gagang TRG-05 kiri dan kanan berbeza: teks Jawi tidak boleh dicerminkan.
+
+## Rev B (arah semasa)
+`rev-b-png/` ialah arah reka bentuk baharu: bentuk klasik, motif kecil, asetat gilap. Fail CAD dan PDF di atas masih Rev A yang telah diketepikan. Jangan hantar Rev A kepada kilang.
