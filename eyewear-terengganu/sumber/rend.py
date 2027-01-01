@@ -148,9 +148,9 @@ if view=='side': cam.location=(620,-40,70); cd.lens=118; look(cam,(40,62,18))
 if view=='detail': cam.location=(260,-95,62); cd.lens=112; look(cam,(66,34,27))
 if view=='group':
     for i,k in enumerate(ks):
-        p=ps[k]; x,y,r=[(-62,62,-.50),(66,-62,-.50)][i]; 
+        p=ps[k]; x,y,r=[(-62,62,-.50),(58,-62,-.34)][i]; 
         p.location.x=x;p.location.y=y; p.rotation_euler=(Matrix.Rotation(r,4,'Z')@Matrix.Rotation(p.rotation_euler.x,4,'X')).to_euler()
-    cam.location=(20,-640,330); cd.lens=92; look(cam,(24,28,10))
+    cam.location=(20,-640,330); cd.lens=78; look(cam,(30,14,10))
 S.render.engine='CYCLES'; cy=S.cycles; cy.device='CPU'; cy.samples=SPP; cy.use_denoising=True; cy.denoiser='OPENIMAGEDENOISE'; cy.use_adaptive_sampling=True; cy.adaptive_threshold=.03; cy.max_bounces=16; cy.transmission_bounces=16; cy.transparent_max_bounces=24; cy.caustics_refractive=False; cy.caustics_reflective=False
 S.render.resolution_x=RX;S.render.resolution_y=RY; S.render.threads_mode='FIXED'; S.render.threads=int(os.environ.get('TH','4'))
 S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - High Contrast'; S.view_settings.exposure=.7
