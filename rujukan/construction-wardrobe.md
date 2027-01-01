@@ -129,7 +129,13 @@ Panel tepi dari sebelah dalam (bukan ikut skala)
 
 **Tutup kepala skru (cadangan kita, belum diputuskan):** stiker penutup skru, atau bulatan laminate buat sendiri daripada lebihan laminate putih yang sama.
 
-Jalur depan berlaminate nampak terkeluar ke depan melepasi tepi hitam carcass, mungkin untuk menutup tepi pintu 18mm.
+**Terkeluar di depan (disahkan):** panel tepi melepasi muka carcass **18-20mm** untuk menutup tepi pintu 18mm.
+
+Kiraan terbitan:
+
+- Kedalaman dari belakang carcass ke muka depan panel tepi: 550 + 20 = **570mm** (belum kira lebihan scribe di belakang).
+- Pintu duduk di antara dua panel tepi: ruang = 890 + 890 = **1780mm**.
+- Kalau 4 pintu dengan gap 3mm (andaian): (1780 - 5 x 3) / 4 = **441mm** setiap pintu.
 
 Panel ini berongga, jadi skru dari carcass mesti kena pada jalur kerangka, bukan pada petak kosong.
 
@@ -138,7 +144,7 @@ Panel ini berongga, jadi skru dari carcass mesti kena pada jalur kerangka, bukan
 - [ ] Lebar jalur 15mm (depan, belakang, melintang) dan jaraknya
 - [ ] Hujung yang papan 8mm terkeluar: atas atau bawah?
 - [ ] Alur di hujung jalur depan: untuk wayar LED?
-- [ ] Panel tepi terkeluar berapa mm dari muka carcass?
+- [ ] Bilangan pintu satu set dan gap sebenar
 - [ ] Lapisan luar terkeluar berapa mm di belakang, dan memang untuk scribe?
 
 ## 3. Laci
