@@ -81,13 +81,41 @@ Saiz belum tolak tebal laminate/edging.
 - [ ] Dua keping 3mm digam sesama sendiri? Diikat ke kotak dengan skru, paku atau staple?
 - [ ] Jenama, panjang dan kadar beban rel; soft-close atau tidak
 
-## 4. Tafsiran (belum disahkan)
+## 4. Panel mendatar dengan LED (kabinet display)
+
+**Disahkan (diukur dan ditanya di tapak)**
+
+| Lapisan | Tebal |
+|---|---|
+| Plywood atas | 15mm |
+| Plywood bawah | 15mm |
+| Plywood tambahan untuk pasang LED | 5mm |
+| **Jumlah** | **35mm** |
+
+Tanpa LED, dua keping 15mm = 30mm. Jadi 5mm tambahan itu khusus untuk LED.
+
+**Nampak dalam gambar**
+
+- Ruang tengah (laminate gelap) ada jalur LED di panel atas dan panel bawah, selari dengan depan dan mundur sedikit dari tepi depan.
+- Panel sisi luar juga ada jalur LED menegak, hampir penuh dari atas ke bawah.
+- Tepi depan panel 35mm ditutup satu jalur laminate, jadi lapisan plywood tak nampak.
+- Kotak atas dan bawah putih di dalam; ruang tengah dan muka luar corak kayu.
+
+**Belum disahkan**
+
+- [ ] Kedudukan 5mm: di muka yang ada LED (dipecah dua, celahnya jadi alur LED), atau di tengah antara dua keping 15mm?
+- [ ] Lebar dan dalam profile LED; jarak dari tepi depan
+- [ ] Laluan wayar dan tempat letak driver; cara buka untuk servis
+- [ ] Panel sisi yang ada LED: lapisan sama (15 + 15 + 5)?
+- [ ] 35mm diukur termasuk laminate atau tidak?
+
+## 5. Tafsiran (belum disahkan)
 
 - Alur hitam 30mm mungkin ruang jari untuk buka pintu tanpa handle.
 - Pecahan atas/bawah mungkin kerana plywood biasa 8 kaki, dan supaya senang diangkut serta ditegakkan.
 - Laminate 10 kaki mungkin untuk panel sisi yang menutup sambungan dua kotak.
 
-## 5. Perlu disahkan
+## 6. Perlu disahkan
 
 - [ ] Harga: dicatat "600 per kaki". RM600 sekaki lari untuk wardrobe siap (6 kaki = RM3,600), atau harga lain?
 - [ ] Angkutan: "Estima boleh bawa 3 set". Toyota Estima? Kotak siap pasang atau panel leper?
