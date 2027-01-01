@@ -123,5 +123,5 @@ if view=='dekat':
     k=ks[0]; r=kotak(k,True); r.rotation_euler.z=-.22; area((-120,-420,330),(0,60,110),200,120,.5*E0,(1,.95,.88)); cam.location=(20,-620,210); cd.lens=84; look(cam,(22,40,122))
 if view=='tutup':
     for n,k in enumerate(ks): r=kotak(k,False); r.location=[(-118,40,0),(118,-10,0)][n]; r.rotation_euler.z=[.22,-.26][n]
-    cam.location=(0,-620,620); cd.lens=66; look(cam,(0,34,26))
+    cam.location=(0,-620,620); cd.lens=55; look(cam,(0,46,30))
 cy=None; exec(src[q:])
