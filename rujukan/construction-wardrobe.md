@@ -16,6 +16,11 @@ Status: **draf**, belum lengkap.
 | Unit dalam gambar | Satu unit 3 kaki |
 | Lebar satu carcass | ~890mm (diukur) |
 | Kedalaman | ~550mm termasuk panel belakang (diukur) |
+| Tinggi dalam kotak bawah | ~755mm (diukur) |
+| Tinggi dalam kotak atas | ~1450mm (diukur) |
+| Had tinggi keseluruhan | Boleh custom sampai ~3000mm (10 kaki), harga sama |
+
+Tinggi yang diukur: 785 (kotak bawah) + 30 (spacer) + 1480 (kotak atas) = **2295mm**, belum kira plinth.
 
 Semakan lebar: 890 + 890 + 25 + 25 (panel tepi kiri dan kanan) = 1830mm, sama dengan 6 kaki (1829mm).
 Jadi 6 kaki nampaknya **termasuk** dua panel tepi.
@@ -29,6 +34,30 @@ Saiz potong satu kotak (H = tinggi luar kotak, belum tolak laminate/edging):
 | Belakang 8mm | 1 | 890 x H (kotak atas); kotak bawah lebih pendek, lihat bahagian 2 |
 
 542 = 550 - 8 panel belakang. Lebar dalam kotak = 890 - 30 = 860mm.
+
+### Cutting list carcass: satu unit 890mm
+
+Ikut tinggi yang diukur. Belum tolak laminate/edging. Darab 2 untuk satu set 6 kaki.
+
+| Bahagian | Papan | Kuantiti | Saiz (mm) |
+|---|---|---|---|
+| Panel mendatar, 2 kotak | 15mm | 4 | 890 x 542 |
+| Sisi kotak bawah | 15mm | 2 | 755 x 542 |
+| Sisi kotak atas | 15mm | 2 | 1450 x 542 |
+| Jalur spacer, 2 lapis depan + 2 lapis belakang | 15mm | 4 | 890 x ~50 |
+| Belakang kotak atas | 8mm | 1 | 890 x 1480 |
+| Belakang kotak bawah | 8mm | 1 | 890 x ~770 |
+
+Belum termasuk plinth, panel tepi, pintu, rak dan laci.
+
+Anggaran papan 4 x 8 kaki untuk satu set 6 kaki (carcass, panel belakang, papan panel tepi; andaian plinth 100mm):
+
+| Tinggi siap | 15mm | 8mm |
+|---|---|---|
+| ~2400mm | 4 keping | 3 keping |
+| 3000mm (hanya kotak atas ditinggikan, dalam = 2055mm) | 5 keping | 4 keping |
+
+Spacer dan rangka panel tepi dianggap dapat daripada lebihan; semak semula bila lebar jalur diketahui.
 
 ## 2. Nampak dalam gambar
 
@@ -245,7 +274,6 @@ Tanpa LED, dua keping 15mm = 30mm. Jadi 5mm tambahan itu khusus untuk LED.
 
 - [ ] Harga: dicatat "600 per kaki". RM600 sekaki lari untuk wardrobe siap (6 kaki = RM3,600), atau harga lain?
 - [ ] Angkutan: "Estima boleh bawa 3 set". Toyota Estima? Kotak siap pasang atau panel leper?
-- [ ] Tinggi kotak atas, tinggi kotak bawah, tinggi keseluruhan
 - [ ] Tinggi dan kemasukan plinth
 - [ ] Bahan teras pintu 18mm (plywood / MDF / lain)
 - [ ] Carcass: saiz skru; ada gam atau tidak
