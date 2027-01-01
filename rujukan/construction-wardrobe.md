@@ -25,7 +25,7 @@ Status: **draf**, belum lengkap.
 Tinggi yang diukur: 785 (kotak bawah) + 30 (spacer) + 1480 (kotak atas) + 50 (plinth) = **2345mm**.
 
 Semakan lebar: 890 + 890 + 25 + 25 (panel tepi kiri dan kanan) = 1830mm, sama dengan 6 kaki (1829mm).
-Jadi 6 kaki nampaknya **termasuk** dua panel tepi.
+Jadi 6 kaki nampaknya **termasuk** dua panel tepi. Kiraan ini belum masuk jalur tengah, lihat bahagian 2.
 
 Saiz potong satu kotak (H = tinggi luar kotak, belum tolak laminate/edging):
 
@@ -100,7 +100,7 @@ Pandangan sisi (bukan ikut skala)
 - **Kotak bawah:** panel belakang bermula **di bawah** panel atas, jadi tepi panel atas 15mm terdedah.
   Nampak satu lagi tepi plywood di bawah panel atas itu, mungkin jalur pengikat untuk skru panel belakang.
 - **Spacer:** plywood berlapis, jalur sepanjang lebar unit.
-- **Unit kiri dan kanan:** setiap unit 3 kaki ada panel sisi sendiri, jadi pertemuan dua unit = 15 + 15 = 30mm.
+- **Unit kiri dan kanan:** setiap unit 3 kaki ada panel sisi sendiri, jadi pertemuan dua unit = 15 + 15 = 30mm, campur jalur tengah.
 - **Material:** plywood dengan muka dalam putih dan muka luar kosong; tepi depan hitam.
 
 Saiz potong panel belakang (L = lebar luar unit, T = tinggi luar kotak):
@@ -178,6 +178,27 @@ Panel ini berongga, jadi skru dari carcass mesti kena pada jalur kerangka, bukan
 - [ ] Gap pintu sebenar
 - [ ] Kotak bawah: 2 pintu sendiri (8 pintu satu set), atau laci?
 - [ ] Lapisan luar terkeluar berapa mm di belakang, dan memang untuk scribe?
+
+### Jalur tengah antara dua unit
+
+**Disahkan:** ada satu jalur lagi di antara unit kiri dan unit kanan.
+
+**Nampak dalam gambar**
+
+- Jalur menegak sempit di bahagian depan sahaja, bukan panel penuh sampai belakang.
+- Setinggi panel tepi: dari lantai sampai melepasi atas carcass.
+- Muka depan dan sisinya berlaminate; ada lubang skru pada sisinya, jadi ia diskru ke sisi carcass.
+- Di belakang jalur ada ruang antara dua unit, dan wayar dilalukan di situ.
+- Di atas carcass juga nampak jalur berlaminate.
+
+**Tafsiran:** jalur ini terkeluar macam panel tepi, untuk menutup tepi pintu kedua-dua unit.
+
+**Kesan pada lebar** (J = tebal jalur): 25 + 890 + J + 890 + 25 = 1830 + J. Kalau J 15mm, jumlah 1845mm, lebih 16mm daripada 6 kaki.
+Lebar pintu kalau jalur terkeluar: (890 - 3 x 3) / 2 = **440mm**, dikira setiap unit. Ini menggantikan kiraan 441mm di bahagian panel tepi.
+
+- [ ] Tebal, lebar (ke belakang) dan berapa mm jalur terkeluar di depan
+- [ ] Lebar keseluruhan sebenar satu set, tepi ke tepi
+- [ ] Jalur atas: tinggi dan fungsinya (filler ke siling?)
 
 ### Plinth
 
