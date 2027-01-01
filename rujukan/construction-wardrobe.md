@@ -54,6 +54,7 @@ Pandangan sisi (bukan ikut skala)
 |---|---|
 | Kiri, kanan, depan, belakang | Plywood 15mm |
 | Bottom | 2 keping plywood 3mm = 6mm |
+| Muka laci | 18mm, sama macam pintu; berasingan daripada kotak laci |
 
 **Nampak dalam gambar**
 
@@ -76,7 +77,7 @@ Saiz belum tolak tebal laminate/edging.
 
 **Belum disahkan**
 
-- [ ] Muka laci berasingan dipasang pada depan kotak? Tebal 18mm macam pintu?
+- [ ] Muka laci duduk di luar carcass (overlay) atau masuk dalam bukaan (inset)? Berapa gap?
 - [ ] Dua keping 3mm digam sesama sendiri? Diikat ke kotak dengan skru, paku atau staple?
 - [ ] Jenama, panjang dan kadar beban rel; soft-close atau tidak
 
