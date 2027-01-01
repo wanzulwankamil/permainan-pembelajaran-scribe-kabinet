@@ -64,6 +64,38 @@ Saiz potong panel belakang (L = lebar luar unit, T = tinggi luar kotak):
 | Kotak atas | L x T |
 | Kotak bawah | L x (T - 15mm - gap kecil di atas); hujung bawah perlu disemak |
 
+### Ikat kotak atas ke kotak bawah
+
+**Disahkan:** skru terus dari carcass ke carcass. Spacer plywood di antara dua kotak jadi tempat skru makan.
+
+Kiraan: panel 15mm + spacer ~30mm = 45mm, jadi skru perlu lebih pendek daripada 45mm supaya tak tembus ke kotak sebelah.
+
+### Panel tepi
+
+**Disahkan (maklumat dari tapak):** panel berasingan, tebal siap lebih kurang 25mm (1 inci).
+
+| Lapisan | Tebal |
+|---|---|
+| Plywood | 15mm |
+| Plywood | 8mm |
+| Laminate | 0.8mm |
+| **Jumlah kiraan** | **23.8mm** |
+
+Dicatat di tapak sebagai 24 + 0.8 = ~25mm, tetapi 15 + 8 = 23. Ukur tebal siap sebenar sebelum guna dalam design.
+
+**Nampak dalam gambar**
+
+- Panel tepi **menerus** melepasi sambungan kotak atas dan bawah, jadi spacer tertutup dari sisi.
+- Di belakang, lapisan luar yang nipis terkeluar lebih daripada lapisan 15mm. Mungkin sengaja untuk scribe ke dinding.
+- Dari depan, ada jalur plywood melintang antara panel tepi dan carcass.
+
+**Belum disahkan**
+
+- [ ] Lapisan 15mm sekeping penuh, atau jalur/kerangka sahaja di belakang papan 8mm?
+- [ ] Lapisan luar terkeluar berapa mm di belakang, dan memang untuk scribe?
+- [ ] Lebar 6 kaki termasuk panel tepi atau tidak? Satu sisi atau dua-dua sisi?
+- [ ] Cara ikat panel tepi ke carcass (skru dari dalam?)
+
 ## 3. Laci
 
 **Disahkan (maklumat dari tapak)**
@@ -156,7 +188,7 @@ Tanpa LED, dua keping 15mm = 30mm. Jadi 5mm tambahan itu khusus untuk LED.
 
 - Alur hitam 30mm mungkin ruang jari untuk buka pintu tanpa handle.
 - Pecahan atas/bawah mungkin kerana plywood biasa 8 kaki, dan supaya senang diangkut serta ditegakkan.
-- Laminate 10 kaki mungkin untuk panel sisi yang menutup sambungan dua kotak.
+- Laminate 10 kaki mungkin untuk panel tepi, yang menerus menutup sambungan dua kotak.
 
 ## 7. Perlu disahkan
 
@@ -166,9 +198,8 @@ Tanpa LED, dua keping 15mm = 30mm. Jadi 5mm tambahan itu khusus untuk LED.
 - [ ] Kedalaman carcass
 - [ ] Tinggi dan kemasukan plinth
 - [ ] Bahan teras pintu 18mm (plywood / MDF / lain)
-- [ ] Kemasan sisi: laminate terus pada carcass, atau panel sisi berasingan?
 - [ ] Carcass: saiz skru; ada gam atau tidak
-- [ ] Cara ikat kotak atas ke spacer dan kotak bawah; cara ikat unit kiri ke kanan; cara ikat ke dinding
+- [ ] Cara ikat unit kiri ke kanan; cara ikat ke dinding
 - [ ] Jenis engsel dan gap pintu
 - [ ] Panel belakang 8mm: saiz dan jarak skru; ada gam atau tidak
 - [ ] Jalur plywood di bawah panel atas kotak bawah: betul ada? Saiznya?
