@@ -125,6 +125,12 @@ Panel tepi dari sebelah dalam (bukan ikut skala)
  (5 jalur melintang semuanya; 2 sahaja dilukis)
 ```
 
+**Cara ikat (disahkan):** skru terus dari dalam carcass ke panel tepi. Dalam gambar, skru dekat tepi depan carcass, sebaris dengan jalur depan.
+
+**Tutup kepala skru (cadangan kita, belum diputuskan):** stiker penutup skru, atau bulatan laminate buat sendiri daripada lebihan laminate putih yang sama.
+
+Jalur depan berlaminate nampak terkeluar ke depan melepasi tepi hitam carcass, mungkin untuk menutup tepi pintu 18mm.
+
 Panel ini berongga, jadi skru dari carcass mesti kena pada jalur kerangka, bukan pada petak kosong.
 
 **Belum disahkan**
@@ -132,9 +138,8 @@ Panel ini berongga, jadi skru dari carcass mesti kena pada jalur kerangka, bukan
 - [ ] Lebar jalur 15mm (depan, belakang, melintang) dan jaraknya
 - [ ] Hujung yang papan 8mm terkeluar: atas atau bawah?
 - [ ] Alur di hujung jalur depan: untuk wayar LED?
-- [ ] Kedalaman panel tepi: sampai muka carcass atau sampai muka pintu?
+- [ ] Panel tepi terkeluar berapa mm dari muka carcass?
 - [ ] Lapisan luar terkeluar berapa mm di belakang, dan memang untuk scribe?
-- [ ] Cara ikat panel tepi ke carcass (skru dari dalam?)
 
 ## 3. Laci
 
