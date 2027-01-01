@@ -109,13 +109,38 @@ Tanpa LED, dua keping 15mm = 30mm. Jadi 5mm tambahan itu khusus untuk LED.
 - [ ] Panel sisi yang ada LED: lapisan sama (15 + 15 + 5)?
 - [ ] 35mm diukur termasuk laminate atau tidak?
 
-## 5. Tafsiran (belum disahkan)
+## 5. Back panel TV (kerangka kayu)
+
+**Disahkan (maklumat dari tapak)**
+
+| Bahagian | Spesifikasi |
+|---|---|
+| Kerangka | Kayu 40 x 18mm |
+
+**Nampak dalam gambar**
+
+- Kerangka di belakang, papan nipis di depan, laminate corak kayu di muka. Bukan papan tebal padu.
+- Batang menegak berulang, bertemu batang mendatar di hujung atas. Ada batang yang nampak bersambung finger joint.
+- Tepi panel ada pulangan berlaminate dengan **jalur LED menegak** di tengahnya.
+- Panel besar terapung di atas kabinet bawah; tepi kirinya **melengkung**. Ada satu panel melengkung lagi di sebelah kiri.
+- Rak nipis merentang antara dua panel melengkung, berlatarkan panel corak marble.
+- Kabinet bawah guna laci seperti bahagian 3. Top bahagian tengah ada takuk untuk wayar.
+
+**Belum disahkan**
+
+- [ ] Kayu dipasang leper (kerangka tebal 18mm) atau menegak (tebal 40mm)?
+- [ ] Jarak antara batang menegak; ada batang mendatar di tengah atau tidak
+- [ ] Jenis dan tebal papan muka; cara ikat ke kerangka
+- [ ] Cara buat bahagian melengkung (jejari, bahan)
+- [ ] Cara gantung pada dinding dan pengukuhan di tempat bracket TV
+
+## 6. Tafsiran (belum disahkan)
 
 - Alur hitam 30mm mungkin ruang jari untuk buka pintu tanpa handle.
 - Pecahan atas/bawah mungkin kerana plywood biasa 8 kaki, dan supaya senang diangkut serta ditegakkan.
 - Laminate 10 kaki mungkin untuk panel sisi yang menutup sambungan dua kotak.
 
-## 6. Perlu disahkan
+## 7. Perlu disahkan
 
 - [ ] Harga: dicatat "600 per kaki". RM600 sekaki lari untuk wardrobe siap (6 kaki = RM3,600), atau harga lain?
 - [ ] Angkutan: "Estima boleh bawa 3 set". Toyota Estima? Kotak siap pasang atau panel leper?
