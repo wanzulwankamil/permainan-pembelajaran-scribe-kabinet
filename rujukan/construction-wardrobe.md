@@ -183,22 +183,29 @@ Panel ini berongga, jadi skru dari carcass mesti kena pada jalur kerangka, bukan
 
 **Disahkan:** ada satu jalur lagi di antara unit kiri dan unit kanan.
 
+| Perkara | Ukuran |
+|---|---|
+| Tebal | ~25mm: plywood 15mm + 9mm + laminate (kiraan 24.8mm) |
+| Lebar ke dalam | ~75mm (3 inci) |
+| Jalur di atas carcass | Filler ke siling |
+
 **Nampak dalam gambar**
 
 - Jalur menegak sempit di bahagian depan sahaja, bukan panel penuh sampai belakang.
 - Setinggi panel tepi: dari lantai sampai melepasi atas carcass.
 - Muka depan dan sisinya berlaminate; ada lubang skru pada sisinya, jadi ia diskru ke sisi carcass.
 - Di belakang jalur ada ruang antara dua unit, dan wayar dilalukan di situ.
-- Di atas carcass juga nampak jalur berlaminate.
 
 **Tafsiran:** jalur ini terkeluar macam panel tepi, untuk menutup tepi pintu kedua-dua unit.
 
-**Kesan pada lebar** (J = tebal jalur): 25 + 890 + J + 890 + 25 = 1830 + J. Kalau J 15mm, jumlah 1845mm, lebih 16mm daripada 6 kaki.
+**Kesan pada lebar:** 25 + 890 + 25 + 890 + 25 = **1855mm**, lebih 26mm daripada 6 kaki (1829mm).
+Kalau mahu tepat 6 kaki: carcass (1829 - 75) / 2 = **877mm**, pintu (877 - 9) / 2 = **434mm**.
 Lebar pintu kalau jalur terkeluar: (890 - 3 x 3) / 2 = **440mm**, dikira setiap unit. Ini menggantikan kiraan 441mm di bahagian panel tepi.
 
-- [ ] Tebal, lebar (ke belakang) dan berapa mm jalur terkeluar di depan
+- [ ] Jalur terkeluar di depan: sama 18-20mm macam panel tepi?
 - [ ] Lebar keseluruhan sebenar satu set, tepi ke tepi
-- [ ] Jalur atas: tinggi dan fungsinya (filler ke siling?)
+- [ ] Filler siling: tinggi biasa, dan kedudukannya (rata dengan pintu atau carcass?)
+- [ ] Panel tepi dan panel belakang: 8mm atau sebenarnya 9mm? Jalur ini 9mm, dan 15 + 9 + 0.8 = 24.8mm lebih padan dengan panel tepi 25mm
 
 ### Plinth
 
