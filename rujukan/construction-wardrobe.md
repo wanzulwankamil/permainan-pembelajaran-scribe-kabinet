@@ -46,6 +46,24 @@ Pandangan sisi (bukan ikut skala)
     [     plinth      ]     <- masuk ke dalam di depan
 ```
 
+### Cara sambung (dari gambar belakang dan tepi)
+
+- **Sambungan carcass:** butt joint, tanpa groove atau rebate. Ada lubang skru pada panel mendatar berhampiran tepi, nampaknya diskru ke hujung panel sisi.
+- **Panel belakang:** skru countersunk sepanjang keliling, dengan lubang kecil macam paku tembak di antaranya. Mungkin paku untuk pegang dulu, kemudian skru.
+- **Kotak atas:** panel belakang menutup lebar penuh dan turun sampai tepi panel bawah kotak.
+- **Kotak bawah:** panel belakang bermula **di bawah** panel atas, jadi tepi panel atas 15mm terdedah.
+  Nampak satu lagi tepi plywood di bawah panel atas itu, mungkin jalur pengikat untuk skru panel belakang.
+- **Spacer:** plywood berlapis, jalur sepanjang lebar unit.
+- **Unit kiri dan kanan:** setiap unit 3 kaki ada panel sisi sendiri, jadi pertemuan dua unit = 15 + 15 = 30mm.
+- **Material:** plywood dengan muka dalam putih dan muka luar kosong; tepi depan hitam.
+
+Saiz potong panel belakang (L = lebar luar unit, T = tinggi luar kotak):
+
+| Panel 8mm | Saiz |
+|---|---|
+| Kotak atas | L x T |
+| Kotak bawah | L x (T - 15mm - gap kecil di atas); hujung bawah perlu disemak |
+
 ## 3. Laci
 
 **Disahkan (maklumat dari tapak)**
@@ -149,6 +167,8 @@ Tanpa LED, dua keping 15mm = 30mm. Jadi 5mm tambahan itu khusus untuk LED.
 - [ ] Tinggi dan kemasukan plinth
 - [ ] Bahan teras pintu 18mm (plywood / MDF / lain)
 - [ ] Kemasan sisi: laminate terus pada carcass, atau panel sisi berasingan?
-- [ ] Cara sambung: skru, paku, gam; cara ikat kotak atas-bawah dan unit kiri-kanan
+- [ ] Carcass: saiz skru; ada gam atau tidak
+- [ ] Cara ikat kotak atas ke spacer dan kotak bawah; cara ikat unit kiri ke kanan; cara ikat ke dinding
 - [ ] Jenis engsel dan gap pintu
-- [ ] Cara ikat panel belakang 8mm: skru, paku atau staple, jaraknya, dan gam
+- [ ] Panel belakang 8mm: saiz dan jarak skru; ada gam atau tidak
+- [ ] Jalur plywood di bawah panel atas kotak bawah: betul ada? Saiznya?
